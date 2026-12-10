@@ -22,7 +22,7 @@ class SAAO1M0AMookodiImgOpticalElements(BaseModel):
 
 class SAAO1M0AMookodiImgGuidingConfig(BaseModel):
     model_config = ConfigDict(validate_assignment=True)
-    mode: Literal["GUIDE OFF", "GUIDE ON"]
+    mode: Literal["GUIDE OFF", "GUIDE ON"] = "GUIDE OFF"
     optional: bool
     """Whether the guiding is optional or not"""
     exposure_time: Annotated[int, NonNegativeInt, Le(120)] | None = None
@@ -32,7 +32,7 @@ class SAAO1M0AMookodiImgGuidingConfig(BaseModel):
 
 class SAAO1M0AMookodiImgAcquisitionConfig(BaseModel):
     model_config = ConfigDict(validate_assignment=True)
-    mode: Literal["AcN:OFF&Acq:OFF", "AcN:OFF&Acq:ON", "AcN:ON&Acq:ON"]
+    mode: Literal["AcN:OFF&Acq:OFF", "AcN:OFF&Acq:ON", "AcN:ON&Acq:ON"] = "AcN:ON&Acq:ON"
     exposure_time: Annotated[int, NonNegativeInt, Le(60)] | None = None
     """Acquisition exposure time"""
     extra_params: dict[Any, Any] = {}
@@ -44,7 +44,7 @@ class SAAO1M0AMookodiImgConfig(BaseModel):
     """The number of exposures to take. This field must be set to a value greater than 0"""
     exposure_time: NonNegativeInt
     """ Exposure time in seconds"""
-    mode: Literal["1x1HighFastOpen", "1x1HighSlowAuto", "1x1HighFastAuto", "2x2HighFastOpen"]
+    mode: Literal["1x1HighFastOpen", "1x1HighSlowAuto", "1x1HighFastAuto", "2x2HighFastOpen"] = "1x1HighFastOpen"
     rois: list[Roi] | None = None
     optical_elements: SAAO1M0AMookodiImgOpticalElements
 
@@ -76,7 +76,7 @@ class SAAO1M0AMookodiSpecOpticalElements(BaseModel):
 
 class SAAO1M0AMookodiSpecGuidingConfig(BaseModel):
     model_config = ConfigDict(validate_assignment=True)
-    mode: Literal["GUIDE OFF", "GUIDE ON"]
+    mode: Literal["GUIDE OFF", "GUIDE ON"] = "GUIDE ON"
     optional: bool
     """Whether the guiding is optional or not"""
     exposure_time: Annotated[int, NonNegativeInt, Le(120)] | None = None
@@ -86,7 +86,7 @@ class SAAO1M0AMookodiSpecGuidingConfig(BaseModel):
 
 class SAAO1M0AMookodiSpecAcquisitionConfig(BaseModel):
     model_config = ConfigDict(validate_assignment=True)
-    mode: Literal["AcN:OFF&Acq:OFF", "AcN:OFF&Acq:ON", "AcN:ON&Acq:ON"]
+    mode: Literal["AcN:OFF&Acq:OFF", "AcN:OFF&Acq:ON", "AcN:ON&Acq:ON"] = "AcN:ON&Acq:ON"
     exposure_time: Annotated[int, NonNegativeInt, Le(60)] | None = None
     """Acquisition exposure time"""
     extra_params: dict[Any, Any] = {}
@@ -98,7 +98,7 @@ class SAAO1M0AMookodiSpecConfig(BaseModel):
     """The number of exposures to take. This field must be set to a value greater than 0"""
     exposure_time: NonNegativeInt
     """ Exposure time in seconds"""
-    mode: Literal["1x1HighSlowAuto", "1x1HighFastAuto", "1x1HighFastOpen"]
+    mode: Literal["1x1HighSlowAuto", "1x1HighFastAuto", "1x1HighFastOpen"] = "1x1HighFastAuto"
     rois: list[Roi] | None = None
     optical_elements: SAAO1M0AMookodiSpecOpticalElements
 
@@ -182,7 +182,7 @@ class SAAO1M9AShocnwonderImgOpticalElements(BaseModel):
 
 class SAAO1M9AShocnwonderImgGuidingConfig(BaseModel):
     model_config = ConfigDict(validate_assignment=True)
-    mode: Literal["GUIDE OFF", "GUIDE ON"]
+    mode: Literal["GUIDE OFF", "GUIDE ON"] = "GUIDE ON"
     optional: bool
     """Whether the guiding is optional or not"""
     exposure_time: Annotated[int, NonNegativeInt, Le(120)] | None = None
@@ -192,7 +192,7 @@ class SAAO1M9AShocnwonderImgGuidingConfig(BaseModel):
 
 class SAAO1M9AShocnwonderImgAcquisitionConfig(BaseModel):
     model_config = ConfigDict(validate_assignment=True)
-    mode: Literal["AcN:OFF&Acq:OFF", "AcN:OFF&Acq:ON", "AcN:ON&Acq:ON"]
+    mode: Literal["AcN:OFF&Acq:OFF", "AcN:OFF&Acq:ON", "AcN:ON&Acq:ON"] = "AcN:OFF&Acq:OFF"
     exposure_time: Annotated[int, NonNegativeInt, Le(60)] | None = None
     """Acquisition exposure time"""
     extra_params: dict[Any, Any] = {}
@@ -204,7 +204,7 @@ class SAAO1M9AShocnwonderImgConfig(BaseModel):
     """The number of exposures to take. This field must be set to a value greater than 0"""
     exposure_time: NonNegativeInt
     """ Exposure time in seconds"""
-    mode: Literal["0.1MHz", "1MHz"]
+    mode: Literal["0.1MHz", "1MHz"] = "1MHz"
     rois: list[Roi] | None = None
     optical_elements: SAAO1M9AShocnwonderImgOpticalElements
 
@@ -236,7 +236,7 @@ class SAAO1M9ASpupnicSpecOpticalElements(BaseModel):
 
 class SAAO1M9ASpupnicSpecGuidingConfig(BaseModel):
     model_config = ConfigDict(validate_assignment=True)
-    mode: Literal["GUIDE OFF", "GUIDE ON"]
+    mode: Literal["GUIDE OFF", "GUIDE ON"] = "GUIDE ON"
     optional: bool
     """Whether the guiding is optional or not"""
     exposure_time: Annotated[int, NonNegativeInt, Le(120)] | None = None
@@ -246,7 +246,7 @@ class SAAO1M9ASpupnicSpecGuidingConfig(BaseModel):
 
 class SAAO1M9ASpupnicSpecAcquisitionConfig(BaseModel):
     model_config = ConfigDict(validate_assignment=True)
-    mode: Literal["AcN:OFF&Acq:OFF", "AcN:OFF&Acq:ON", "AcN:ON&Acq:ON"]
+    mode: Literal["AcN:OFF&Acq:OFF", "AcN:OFF&Acq:ON", "AcN:ON&Acq:ON"] = "AcN:OFF&Acq:ON"
     exposure_time: Annotated[int, NonNegativeInt, Le(60)] | None = None
     """Acquisition exposure time"""
     extra_params: dict[Any, Any] = {}
@@ -258,7 +258,7 @@ class SAAO1M9ASpupnicSpecConfig(BaseModel):
     """The number of exposures to take. This field must be set to a value greater than 0"""
     exposure_time: NonNegativeInt
     """ Exposure time in seconds"""
-    mode: Literal["1x1HighFastOpen", "1x1HighSlowAuto", "1x1HighFastAuto"]
+    mode: Literal["1x1HighFastOpen", "1x1HighSlowAuto", "1x1HighFastAuto"] = "1x1HighFastOpen"
     rois: list[Roi] | None = None
     optical_elements: SAAO1M9ASpupnicSpecOpticalElements
 
@@ -289,7 +289,7 @@ class SAAOSiboniseImgOpticalElements(BaseModel):
 
 class SAAOSiboniseImgGuidingConfig(BaseModel):
     model_config = ConfigDict(validate_assignment=True)
-    mode: Literal["GUIDE OFF", "GUIDE ON"]
+    mode: Literal["GUIDE OFF", "GUIDE ON"] = "GUIDE ON"
     optional: bool
     """Whether the guiding is optional or not"""
     exposure_time: Annotated[int, NonNegativeInt, Le(120)] | None = None
@@ -299,7 +299,7 @@ class SAAOSiboniseImgGuidingConfig(BaseModel):
 
 class SAAOSiboniseImgAcquisitionConfig(BaseModel):
     model_config = ConfigDict(validate_assignment=True)
-    mode: Literal["AcN:OFF&Acq:OFF", "AcN:OFF&Acq:ON", "AcN:ON&Acq:ON"]
+    mode: Literal["AcN:OFF&Acq:OFF", "AcN:OFF&Acq:ON", "AcN:ON&Acq:ON"] = "AcN:OFF&Acq:OFF"
     exposure_time: Annotated[int, NonNegativeInt, Le(60)] | None = None
     """Acquisition exposure time"""
     extra_params: dict[Any, Any] = {}
@@ -311,7 +311,7 @@ class SAAOSiboniseImgConfig(BaseModel):
     """The number of exposures to take. This field must be set to a value greater than 0"""
     exposure_time: NonNegativeInt
     """ Exposure time in seconds"""
-    mode: Literal["fast", "slow"]
+    mode: Literal["fast", "slow"] = "fast"
     rois: list[Roi] | None = None
     optical_elements: SAAOSiboniseImgOpticalElements
 

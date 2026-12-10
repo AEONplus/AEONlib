@@ -7,7 +7,7 @@ from aeonlib.ocs import (
     Request,
     RequestGroup,
 )
-from aeonlib.ocs.soar.instruments import SoarGhtsBluecamImager, SoarTriplespec
+from aeonlib.ocs.soar.instruments import SoarGhtsRedcamImager, SoarTriplespec
 
 target = SiderealTarget(
     name="M10",
@@ -57,7 +57,7 @@ soar_triplespec = RequestGroup(
     ],
 )
 
-soar_bulecam_imager = RequestGroup(
+soar_redcam_imager = RequestGroup(
     name="test",
     observation_type="NORMAL",
     operator="SINGLE",
@@ -67,25 +67,25 @@ soar_bulecam_imager = RequestGroup(
         Request(
             location=Location(telescope_class="4m0"),
             configurations=[
-                SoarGhtsBluecamImager(
+                SoarGhtsRedcamImager(
                     type="EXPOSE",
                     target=target,
                     constraints=Constraints(max_airmass=3.0),
                     instrument_configs=[
-                        SoarGhtsBluecamImager.config_class(
+                        SoarGhtsRedcamImager.config_class(
                             rotator_mode="SKY",
                             exposure_count=1,
                             exposure_time=10,
-                            mode="GHTS_B_Image_2x2",
-                            optical_elements=SoarGhtsBluecamImager.optical_elements_class(
+                            mode="GHTS_R_Image_2x2",
+                            optical_elements=SoarGhtsRedcamImager.optical_elements_class(
                                 filter="g-SDSS"
                             ),
                         )
                     ],
-                    acquisition_config=SoarGhtsBluecamImager.acquisition_config_class(
+                    acquisition_config=SoarGhtsRedcamImager.acquisition_config_class(
                         mode="MANUAL"
                     ),
-                    guiding_config=SoarGhtsBluecamImager.guiding_config_class(
+                    guiding_config=SoarGhtsRedcamImager.guiding_config_class(
                         mode="ON", optional=True
                     ),
                 )
@@ -97,5 +97,5 @@ soar_bulecam_imager = RequestGroup(
 
 SOAR_REQUESTS = {
     "soar_triplespec": soar_triplespec,
-    "soar_bluecam_imager": soar_bulecam_imager,
+    "soar_redcam_imager": soar_redcam_imager,
 }

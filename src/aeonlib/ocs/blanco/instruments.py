@@ -69,6 +69,63 @@ class BlancoDecam(BaseModel):
     optical_elements_class: ClassVar = BlancoDecamOpticalElements
 
 
+class BlancoDecamTooConfigExtraParams(BaseModel):
+    model_config = ConfigDict(validate_assignment=True, extra='allow')
+    detector_centering: Literal["central_gap", "N4", "S4"] = "central_gap"
+
+
+class BlancoDecamTooOpticalElements(BaseModel):
+    model_config = ConfigDict(validate_assignment=True)
+    filter: Literal["r", "g", "i", "z", "u"]
+
+
+class BlancoDecamTooGuidingConfig(BaseModel):
+    model_config = ConfigDict(validate_assignment=True)
+    mode: Literal["ON"] = "ON"
+    optional: bool
+    """Whether the guiding is optional or not"""
+    exposure_time: Annotated[int, NonNegativeInt, Le(120)] | None = None
+    """Guiding exposure time"""
+    extra_params: dict[Any, Any] = {}
+
+
+class BlancoDecamTooAcquisitionConfig(BaseModel):
+    model_config = ConfigDict(validate_assignment=True)
+    mode: Literal["OFF"] = "OFF"
+    exposure_time: Annotated[int, NonNegativeInt, Le(60)] | None = None
+    """Acquisition exposure time"""
+    extra_params: dict[Any, Any] = {}
+
+
+class BlancoDecamTooConfig(BaseModel):
+    model_config = ConfigDict(validate_assignment=True)
+    exposure_count: PositiveInt
+    """The number of exposures to take. This field must be set to a value greater than 0"""
+    exposure_time: NonNegativeInt
+    """ Exposure time in seconds"""
+    mode: Literal["default"] = "default"
+    rois: list[Roi] | None = None
+    optical_elements: BlancoDecamTooOpticalElements
+
+
+class BlancoDecamToo(BaseModel):
+    model_config = ConfigDict(validate_assignment=True)
+    type: Literal["EXPOSE"]
+    instrument_type: Literal["BLANCO_DECAM_TOO"] = "BLANCO_DECAM_TOO"
+    repeat_duration: NonNegativeInt | None = None
+    extra_params: BlancoDecamTooConfigExtraParams = Field(default_factory=BlancoDecamTooConfigExtraParams)
+    instrument_configs: list[BlancoDecamTooConfig] = []
+    acquisition_config: BlancoDecamTooAcquisitionConfig
+    guiding_config: BlancoDecamTooGuidingConfig
+    target: TARGET_TYPES
+    constraints: Constraints
+
+    config_class: ClassVar = BlancoDecamTooConfig
+    guiding_config_class: ClassVar = BlancoDecamTooGuidingConfig
+    acquisition_config_class: ClassVar = BlancoDecamTooAcquisitionConfig
+    optical_elements_class: ClassVar = BlancoDecamTooOpticalElements
+
+
 class BlancoNewfirmConfigExtraParams(BaseModel):
     model_config = ConfigDict(validate_assignment=True, extra='allow')
     dither_value: Annotated[int, Ge(0), Le(1600), "The amount in arc seconds between dither points"] = 80
@@ -137,4 +194,4 @@ class BlancoNewfirm(BaseModel):
 
 
 # Export a type that encompasses all instruments
-BLANCO_INSTRUMENTS = BlancoDecam | BlancoNewfirm
+BLANCO_INSTRUMENTS = BlancoDecam | BlancoDecamToo | BlancoNewfirm
