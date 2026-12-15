@@ -22,6 +22,7 @@ codegen = [
     "jinja2>=3.1.6",
     "textcase>=0.2.1",
     "datamodel-code-generator>=0.66.3",
+    "httpx>=0.28.1",
 ]
 
 dev = [
