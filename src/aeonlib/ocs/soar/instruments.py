@@ -127,56 +127,5 @@ class SoarGhtsRedcamImager(BaseModel):
     optical_elements_class: ClassVar = SoarGhtsRedcamImagerOpticalElements
 
 
-class SoarTriplespecOpticalElements(BaseModel):
-    model_config = ConfigDict(validate_assignment=True)
-
-
-class SoarTriplespecGuidingConfig(BaseModel):
-    model_config = ConfigDict(validate_assignment=True)
-    mode: Literal["ON"] = "ON"
-    optional: bool
-    """Whether the guiding is optional or not"""
-    exposure_time: Annotated[int, NonNegativeInt, Le(120)] | None = None
-    """Guiding exposure time"""
-    extra_params: dict[Any, Any] = {}
-
-
-class SoarTriplespecAcquisitionConfig(BaseModel):
-    model_config = ConfigDict(validate_assignment=True)
-    mode: Literal["MANUAL"] = "MANUAL"
-    exposure_time: Annotated[int, NonNegativeInt, Le(60)] | None = None
-    """Acquisition exposure time"""
-    extra_params: dict[Any, Any] = {}
-
-
-class SoarTriplespecConfig(BaseModel):
-    model_config = ConfigDict(validate_assignment=True)
-    exposure_count: PositiveInt
-    """The number of exposures to take. This field must be set to a value greater than 0"""
-    exposure_time: NonNegativeInt
-    """ Exposure time in seconds"""
-    mode: Literal["fowler1_coadds2", "fowler4_coadds1", "fowler8_coadds1", "fowler16_coadds1", "fowler1_coadds1"] = "fowler16_coadds1"
-    rotator_mode: Literal["SKY"] = "SKY"
-    rois: list[Roi] | None = None
-    optical_elements: SoarTriplespecOpticalElements
-
-
-class SoarTriplespec(BaseModel):
-    model_config = ConfigDict(validate_assignment=True)
-    type: Literal["SPECTRUM", "STANDARD", "ARC", "LAMP_FLAT", "BIAS"]
-    instrument_type: Literal["SOAR_TRIPLESPEC"] = "SOAR_TRIPLESPEC"
-    repeat_duration: NonNegativeInt | None = None
-    instrument_configs: list[SoarTriplespecConfig] = []
-    acquisition_config: SoarTriplespecAcquisitionConfig
-    guiding_config: SoarTriplespecGuidingConfig
-    target: TARGET_TYPES
-    constraints: Constraints
-
-    config_class: ClassVar = SoarTriplespecConfig
-    guiding_config_class: ClassVar = SoarTriplespecGuidingConfig
-    acquisition_config_class: ClassVar = SoarTriplespecAcquisitionConfig
-    optical_elements_class: ClassVar = SoarTriplespecOpticalElements
-
-
 # Export a type that encompasses all instruments
-SOAR_INSTRUMENTS = SoarGhtsRedcam | SoarGhtsRedcamImager | SoarTriplespec
+SOAR_INSTRUMENTS = SoarGhtsRedcam | SoarGhtsRedcamImager

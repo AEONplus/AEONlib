@@ -85,7 +85,7 @@ def test_valid_soar_requests(soar_facility: SoarFacility, request_group: Request
 
 @pytest.mark.side_effect
 def test_submit_soar_request(soar_facility: SoarFacility):
-    request_group_in = SOAR_REQUESTS["soar_triplespec"]
+    request_group_in = SOAR_REQUESTS["soar_redcam_imager"]
     request_group_out = soar_facility.submit_request_group(request_group_in)
     assert request_group_out.id
     assert request_group_out.state == "PENDING"
