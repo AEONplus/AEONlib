@@ -31,7 +31,7 @@ update-cfht:
     codegen/cfht/generator.py > src/aeonlib/cfht/models.py
 
 # Update all generated instrument files
-update-all: update-lco update-soar update-saao update-blanco
+update-all: update-lco update-soar update-saao update-blanco update-cfht
     @echo "All updates completed"
 
 type-check:

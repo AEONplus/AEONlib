@@ -36,6 +36,7 @@ def generate_models(openapi_document: dict[str, Any]) -> str:
         allow_population_by_field_name=True,
         type_overrides={"DoubleValue": "aeonlib.cfht.types.DoubleValue"},
         formatters=[Formatter.BUILTIN],
+        disable_timestamp=True,
     )
 
     result = generate(openapi_document, config=config)
