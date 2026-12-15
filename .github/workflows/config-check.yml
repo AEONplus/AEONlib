@@ -1,0 +1,31 @@
+name: config-check
+
+on:
+  schedule:
+    - cron: '12 15 * * *'
+  workflow_dispatch:
+
+jobs:
+  update-all:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install just
+        uses: extractions/setup-just@v4
+
+      - name: Install uv and Python
+        uses: astral-sh/setup-uv@v9.0.0
+        with:
+          python-version: "3.14"
+
+      - name: Regenerate instrument configs
+        run: uv run --locked --only-group codegen just update-all
+
+      - name: Verify the working tree is clean
+        run: |
+          changes=$(git status --porcelain --untracked-files=all)
+          if [ -n "$changes" ]; then
+            echo "error: Instrument configs are out of date. Run just update-all and commit the changes."
+            printf '%s\n' "$changes"
+            exit 1
+          fi
