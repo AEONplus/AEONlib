@@ -1,4 +1,5 @@
 # AEONlib
+[![config-check](https://github.com/AEONplus/AEONlib/actions/workflows/config-check.yml/badge.svg)](https://github.com/AEONplus/AEONlib/actions/workflows/config-check.yml)
 
 A suite of modules to enable TDA/MMA observations
 
