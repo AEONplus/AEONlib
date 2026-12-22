@@ -11,9 +11,11 @@ logger = logging.getLogger(__name__)
 class LcoFacility(OCSFacility):
     """
     Las Cumbres Observatory Facility
+
     Configuration:
-        - AEON_LCO_TOKEN: API token for authentication
-        - AEON_LCO_API_ROOT: Root URL of the API
+
+    - AEON_LCO_TOKEN: API token for authentication
+    - AEON_LCO_API_ROOT: Root URL of the API
     """
 
     @override

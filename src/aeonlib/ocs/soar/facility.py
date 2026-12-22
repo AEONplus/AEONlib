@@ -13,9 +13,11 @@ class SoarFacility(OCSFacility):
     SOAR Facility
     The SOAR API interface goes through the LCO OCS API, so this
     class is essentially a wrapper around the LCO Facility.
+
     Configuration:
-        - AEON_SOAR_TOKEN: API token for authentication
-        - AEON_SOAR_API_ROOT: Root URL of the API
+
+    - AEON_SOAR_TOKEN: API token for authentication
+    - AEON_SOAR_API_ROOT: Root URL of the API
     """
 
     @override

@@ -18,30 +18,29 @@ class AstropyQuantityTypeAnnotation:
     compatible with `d`. If a `float` is used, it is assumed to be given with `d` as the
     unit. The field is stored as a `astropy.units.Quantity` with unit `d`.
 
-    For example, you can define a ProperMotion type as follows:
+    For example, you can define a ProperMotion type as follows::
 
-    ```
-    from typing import Annotated, Union
-    from astropy import units as u
-    from astropy.units import Quantity
-    from aeonlib.salt.models.types import AstropyQuantityTypeAnnotation
+        from typing import Annotated, Union
+        from astropy import units as u
+        from astropy.units import Quantity
+        from aeonlib.salt.models.types import AstropyQuantityTypeAnnotation
 
-    ProperMotion = Annotated[Union[Quantity, float], AstropyQuantityTypeAnnotation(u.arcsec / u.year)]
-    ```
+        ProperMotion = Annotated[
+            Union[Quantity, float], AstropyQuantityTypeAnnotation(u.arcsec / u.year)
+        ]
 
-    This type can then be used in a Pydantic model:
+    This type can then be used in a Pydantic model::
 
-    ```
-    from pydantic import BaseModel
+        from pydantic import BaseModel
 
-    class MovingObject(BaseModel, validate_assignment=True):
-        proper_motion: ProperMotion
+        class MovingObject(BaseModel, validate_assignment=True):
+            proper_motion: ProperMotion
 
-    # Create the same object in three different ways.
-    # Note: 1 year = 8766 hours
-    object1 = MovingObject(proper_motion=8766)  # 3 arcsec per year
-    object2 = MovingObject(proper_motion=8766 * u.arcsec / u.year)
-    object3 = MovingObject(proper_motion=1 * u.arcsec / u.hour)
+        # Create the same object in three different ways.
+        # Note: 1 year = 8766 hours
+        object1 = MovingObject(proper_motion=8766)
+        object2 = MovingObject(proper_motion=8766 * u.arcsec / u.year)
+        object3 = MovingObject(proper_motion=1 * u.arcsec / u.hour)
     """
 
     # Based on
