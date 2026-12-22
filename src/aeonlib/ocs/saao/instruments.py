@@ -1,9 +1,8 @@
 # ruff: noqa: F401
 # This file is generated automatically and should not be edited by hand.
 
-from typing import Any, Annotated, ClassVar, Literal
+from typing import Any, ClassVar, Literal
 
-from annotated_types import Le, Ge
 from pydantic import BaseModel, ConfigDict, Field
 from pydantic.types import NonNegativeInt, PositiveInt
 
@@ -25,16 +24,14 @@ class SAAO1M0AMookodiImgGuidingConfig(BaseModel):
     mode: Literal["GUIDE OFF", "GUIDE ON"] = "GUIDE OFF"
     optional: bool
     """Whether the guiding is optional or not"""
-    exposure_time: Annotated[int, NonNegativeInt, Le(120)] | None = None
-    """Guiding exposure time"""
+    exposure_time: int | None = Field(default=None, le=120, description="Guiding exposure time")
     extra_params: dict[Any, Any] = {}
 
 
 class SAAO1M0AMookodiImgAcquisitionConfig(BaseModel):
     model_config = ConfigDict(validate_assignment=True)
     mode: Literal["AcN:OFF&Acq:OFF", "AcN:OFF&Acq:ON", "AcN:ON&Acq:ON"] = "AcN:ON&Acq:ON"
-    exposure_time: Annotated[int, NonNegativeInt, Le(60)] | None = None
-    """Acquisition exposure time"""
+    exposure_time: int | None = Field(default=None, le=60, description="Acquisition exposure time")
     extra_params: dict[Any, Any] = {}
 
 
@@ -79,16 +76,14 @@ class SAAO1M0AMookodiSpecGuidingConfig(BaseModel):
     mode: Literal["GUIDE OFF", "GUIDE ON"] = "GUIDE ON"
     optional: bool
     """Whether the guiding is optional or not"""
-    exposure_time: Annotated[int, NonNegativeInt, Le(120)] | None = None
-    """Guiding exposure time"""
+    exposure_time: int | None = Field(default=None, le=120, description="Guiding exposure time")
     extra_params: dict[Any, Any] = {}
 
 
 class SAAO1M0AMookodiSpecAcquisitionConfig(BaseModel):
     model_config = ConfigDict(validate_assignment=True)
     mode: Literal["AcN:OFF&Acq:OFF", "AcN:OFF&Acq:ON", "AcN:ON&Acq:ON"] = "AcN:ON&Acq:ON"
-    exposure_time: Annotated[int, NonNegativeInt, Le(60)] | None = None
-    """Acquisition exposure time"""
+    exposure_time: int | None = Field(default=None, le=60, description="Acquisition exposure time")
     extra_params: dict[Any, Any] = {}
 
 
@@ -129,16 +124,14 @@ class SAAO1M8APrimeImgGuidingConfig(BaseModel):
     mode: Literal[""]
     optional: bool
     """Whether the guiding is optional or not"""
-    exposure_time: Annotated[int, NonNegativeInt, Le(120)] | None = None
-    """Guiding exposure time"""
+    exposure_time: int | None = Field(default=None, le=120, description="Guiding exposure time")
     extra_params: dict[Any, Any] = {}
 
 
 class SAAO1M8APrimeImgAcquisitionConfig(BaseModel):
     model_config = ConfigDict(validate_assignment=True)
     mode: Literal[""]
-    exposure_time: Annotated[int, NonNegativeInt, Le(60)] | None = None
-    """Acquisition exposure time"""
+    exposure_time: int | None = Field(default=None, le=60, description="Acquisition exposure time")
     extra_params: dict[Any, Any] = {}
 
 
@@ -185,16 +178,14 @@ class SAAO1M9AShocnwonderImgGuidingConfig(BaseModel):
     mode: Literal["GUIDE OFF", "GUIDE ON"] = "GUIDE ON"
     optional: bool
     """Whether the guiding is optional or not"""
-    exposure_time: Annotated[int, NonNegativeInt, Le(120)] | None = None
-    """Guiding exposure time"""
+    exposure_time: int | None = Field(default=None, le=120, description="Guiding exposure time")
     extra_params: dict[Any, Any] = {}
 
 
 class SAAO1M9AShocnwonderImgAcquisitionConfig(BaseModel):
     model_config = ConfigDict(validate_assignment=True)
     mode: Literal["AcN:OFF&Acq:OFF", "AcN:OFF&Acq:ON", "AcN:ON&Acq:ON"] = "AcN:OFF&Acq:OFF"
-    exposure_time: Annotated[int, NonNegativeInt, Le(60)] | None = None
-    """Acquisition exposure time"""
+    exposure_time: int | None = Field(default=None, le=60, description="Acquisition exposure time")
     extra_params: dict[Any, Any] = {}
 
 
@@ -239,16 +230,14 @@ class SAAO1M9ASpupnicSpecGuidingConfig(BaseModel):
     mode: Literal["GUIDE OFF", "GUIDE ON"] = "GUIDE ON"
     optional: bool
     """Whether the guiding is optional or not"""
-    exposure_time: Annotated[int, NonNegativeInt, Le(120)] | None = None
-    """Guiding exposure time"""
+    exposure_time: int | None = Field(default=None, le=120, description="Guiding exposure time")
     extra_params: dict[Any, Any] = {}
 
 
 class SAAO1M9ASpupnicSpecAcquisitionConfig(BaseModel):
     model_config = ConfigDict(validate_assignment=True)
     mode: Literal["AcN:OFF&Acq:OFF", "AcN:OFF&Acq:ON", "AcN:ON&Acq:ON"] = "AcN:OFF&Acq:ON"
-    exposure_time: Annotated[int, NonNegativeInt, Le(60)] | None = None
-    """Acquisition exposure time"""
+    exposure_time: int | None = Field(default=None, le=60, description="Acquisition exposure time")
     extra_params: dict[Any, Any] = {}
 
 
@@ -292,16 +281,14 @@ class SAAOSiboniseImgGuidingConfig(BaseModel):
     mode: Literal["GUIDE OFF", "GUIDE ON"] = "GUIDE ON"
     optional: bool
     """Whether the guiding is optional or not"""
-    exposure_time: Annotated[int, NonNegativeInt, Le(120)] | None = None
-    """Guiding exposure time"""
+    exposure_time: int | None = Field(default=None, le=120, description="Guiding exposure time")
     extra_params: dict[Any, Any] = {}
 
 
 class SAAOSiboniseImgAcquisitionConfig(BaseModel):
     model_config = ConfigDict(validate_assignment=True)
     mode: Literal["AcN:OFF&Acq:OFF", "AcN:OFF&Acq:ON", "AcN:ON&Acq:ON"] = "AcN:OFF&Acq:OFF"
-    exposure_time: Annotated[int, NonNegativeInt, Le(60)] | None = None
-    """Acquisition exposure time"""
+    exposure_time: int | None = Field(default=None, le=60, description="Acquisition exposure time")
     extra_params: dict[Any, Any] = {}
 
 

@@ -1,9 +1,8 @@
 # ruff: noqa: F401
 # This file is generated automatically and should not be edited by hand.
 
-from typing import Any, Annotated, ClassVar, Literal
+from typing import Any, ClassVar, Literal
 
-from annotated_types import Le, Ge
 from pydantic import BaseModel, ConfigDict, Field
 from pydantic.types import NonNegativeInt, PositiveInt
 
@@ -14,7 +13,12 @@ from aeonlib.ocs.config_models import Roi
 
 class SoarGhtsRedcamInstrumentConfigExtraParams(BaseModel):
     model_config = ConfigDict(validate_assignment=True, extra='allow')
-    defocus: Annotated[float, Ge(-5.0), Le(5.0), "Observations may be defocused to prevent the CCD from saturating on bright targets. This term describes the offset (in mm) of the secondary mirror from its default (focused) position. The limits are ± 5mm."] | None = None
+    defocus: float | None = Field(
+        default=None,
+        ge=-5.0,
+        le=5.0,
+        description='Observations may be defocused to prevent the CCD from saturating on bright targets. This term describes the offset (in mm) of the secondary mirror from its default (focused) position. The limits are ± 5mm.',
+    )
 
 
 class SoarGhtsRedcamOpticalElements(BaseModel):
@@ -26,16 +30,14 @@ class SoarGhtsRedcamGuidingConfig(BaseModel):
     mode: Literal["ON"] = "ON"
     optional: bool
     """Whether the guiding is optional or not"""
-    exposure_time: Annotated[int, NonNegativeInt, Le(120)] | None = None
-    """Guiding exposure time"""
+    exposure_time: int | None = Field(default=None, le=120, description="Guiding exposure time")
     extra_params: dict[Any, Any] = {}
 
 
 class SoarGhtsRedcamAcquisitionConfig(BaseModel):
     model_config = ConfigDict(validate_assignment=True)
     mode: Literal["MANUAL"] = "MANUAL"
-    exposure_time: Annotated[int, NonNegativeInt, Le(60)] | None = None
-    """Acquisition exposure time"""
+    exposure_time: int | None = Field(default=None, le=60, description="Acquisition exposure time")
     extra_params: dict[Any, Any] = {}
 
 
@@ -71,7 +73,12 @@ class SoarGhtsRedcam(BaseModel):
 
 class SoarGhtsRedcamImagerInstrumentConfigExtraParams(BaseModel):
     model_config = ConfigDict(validate_assignment=True, extra='allow')
-    defocus: Annotated[float, Ge(-5.0), Le(5.0), "Observations may be defocused to prevent the CCD from saturating on bright targets. This term describes the offset (in mm) of the secondary mirror from its default (focused) position. The limits are ± 5mm."] | None = None
+    defocus: float | None = Field(
+        default=None,
+        ge=-5.0,
+        le=5.0,
+        description='Observations may be defocused to prevent the CCD from saturating on bright targets. This term describes the offset (in mm) of the secondary mirror from its default (focused) position. The limits are ± 5mm.',
+    )
 
 
 class SoarGhtsRedcamImagerOpticalElements(BaseModel):
@@ -84,16 +91,14 @@ class SoarGhtsRedcamImagerGuidingConfig(BaseModel):
     mode: Literal["OFF", "ON"] = "ON"
     optional: bool
     """Whether the guiding is optional or not"""
-    exposure_time: Annotated[int, NonNegativeInt, Le(120)] | None = None
-    """Guiding exposure time"""
+    exposure_time: int | None = Field(default=None, le=120, description="Guiding exposure time")
     extra_params: dict[Any, Any] = {}
 
 
 class SoarGhtsRedcamImagerAcquisitionConfig(BaseModel):
     model_config = ConfigDict(validate_assignment=True)
     mode: Literal["MANUAL"] = "MANUAL"
-    exposure_time: Annotated[int, NonNegativeInt, Le(60)] | None = None
-    """Acquisition exposure time"""
+    exposure_time: int | None = Field(default=None, le=60, description="Acquisition exposure time")
     extra_params: dict[Any, Any] = {}
 
 
@@ -136,16 +141,14 @@ class SoarTriplespecGuidingConfig(BaseModel):
     mode: Literal["ON"] = "ON"
     optional: bool
     """Whether the guiding is optional or not"""
-    exposure_time: Annotated[int, NonNegativeInt, Le(120)] | None = None
-    """Guiding exposure time"""
+    exposure_time: int | None = Field(default=None, le=120, description="Guiding exposure time")
     extra_params: dict[Any, Any] = {}
 
 
 class SoarTriplespecAcquisitionConfig(BaseModel):
     model_config = ConfigDict(validate_assignment=True)
     mode: Literal["MANUAL"] = "MANUAL"
-    exposure_time: Annotated[int, NonNegativeInt, Le(60)] | None = None
-    """Acquisition exposure time"""
+    exposure_time: int | None = Field(default=None, le=60, description="Acquisition exposure time")
     extra_params: dict[Any, Any] = {}
 
 

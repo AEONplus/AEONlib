@@ -15,7 +15,31 @@ from aeonlib.ocs import (
     SubmittedRequestGroup,
 )
 from aeonlib.ocs.lco.facility import LcoFacility
-from aeonlib.ocs.lco.instruments import Lco1M0ScicamSinistro
+from aeonlib.ocs.lco.instruments import (
+    Lco0M4ScicamQhy600ConfigExtraParams,
+    Lco0M4ScicamQhy600InstrumentConfigExtraParams,
+    Lco1M0ScicamSinistro,
+)
+
+
+def test_extra_params_descriptions_and_defaults():
+    params = Lco0M4ScicamQhy600ConfigExtraParams()
+    assert params.sub_expose is False
+    assert params.sub_exposure_time is None
+    schema = Lco0M4ScicamQhy600ConfigExtraParams.model_json_schema()
+    assert schema["properties"]["sub_expose"]["description"]
+    with pytest.raises(ValidationError):
+        params.sub_exposure_time = 14
+
+
+def test_optional_defocus_bounds():
+    params = Lco0M4ScicamQhy600InstrumentConfigExtraParams()
+    assert params.defocus is None
+    for value in (-0.5, 0.5, None):
+        params.defocus = value
+    for value in (-0.6, 0.6):
+        with pytest.raises(ValidationError):
+            params.defocus = value
 
 
 @pytest.fixture

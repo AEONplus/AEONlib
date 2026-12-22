@@ -1,9 +1,8 @@
 # ruff: noqa: F401
 # This file is generated automatically and should not be edited by hand.
 
-from typing import Any, Annotated, ClassVar, Literal
+from typing import Any, ClassVar, Literal
 
-from annotated_types import Le, Ge
 from pydantic import BaseModel, ConfigDict, Field
 from pydantic.types import NonNegativeInt, PositiveInt
 
@@ -12,23 +11,24 @@ from aeonlib.ocs.target_models import Constraints
 from aeonlib.ocs.config_models import Roi
 
 
+{% macro extra_params(class_name, fields) %}
+class {{ class_name }}ExtraParams(BaseModel):
+    model_config = ConfigDict(validate_assignment=True, extra='allow')
+    {% for name, (annotation, options) in fields.items() %}
+    {{ name }}: {{ annotation }}{% if options %} = Field(
+        {% for key, value in options.items() %}
+        {{ key }}={{ value | repr }},
+        {% endfor %}
+    ){% endif +%}
+    {% endfor %}
+{% endmacro %}
 {% for ctx in instruments %}
 {% if ctx.configuration_extra_params %}
-class {{ ctx.class_name}}ConfigExtraParams(BaseModel):
-    model_config = ConfigDict(validate_assignment=True, extra='allow')
-    {% for field, field_class in ctx.configuration_extra_params.items() %}
-    {{ field }}: {{ field_class }}
-    {% endfor %}
-
+{{ extra_params(ctx.class_name ~ 'Config', ctx.configuration_extra_params) }}
 
 {% endif %}
 {% if ctx.instrument_config_extra_params %}
-class {{ ctx.class_name}}InstrumentConfigExtraParams(BaseModel):
-    model_config = ConfigDict(validate_assignment=True, extra='allow')
-    {% for field, field_class in ctx.instrument_config_extra_params.items() %}
-    {{ field }}: {{ field_class }}
-    {% endfor %}
-
+{{ extra_params(ctx.class_name ~ 'InstrumentConfig', ctx.instrument_config_extra_params) }}
 
 {% endif %}
 class {{ ctx.class_name }}OpticalElements(BaseModel):
@@ -43,16 +43,14 @@ class {{ ctx.class_name }}GuidingConfig(BaseModel):
     mode: Literal[{% for m in ctx.guiding_modes %}"{{ m }}"{% if not loop.last %}, {% endif %}{% else %}""{% endfor %}]{% if ctx.mode_defaults.guiding is not none %} = "{{ ctx.mode_defaults.guiding }}"{% endif +%}
     optional: bool
     """Whether the guiding is optional or not"""
-    exposure_time: Annotated[int, NonNegativeInt, Le(120)] | None = None
-    """Guiding exposure time"""
+    exposure_time: int | None = Field(default=None, le=120, description="Guiding exposure time")
     extra_params: dict[Any, Any] = {}
 
 
 class {{ ctx.class_name }}AcquisitionConfig(BaseModel):
     model_config = ConfigDict(validate_assignment=True)
     mode: Literal[{% for m in ctx.acquisition_modes %}"{{ m }}"{% if not loop.last %}, {% endif %}{% else %}""{% endfor %}]{% if ctx.mode_defaults.acquisition is not none %} = "{{ ctx.mode_defaults.acquisition }}"{% endif +%}
-    exposure_time: Annotated[int, NonNegativeInt, Le(60)] | None = None
-    """Acquisition exposure time"""
+    exposure_time: int | None = Field(default=None, le=60, description="Acquisition exposure time")
     extra_params: dict[Any, Any] = {}
 
 
