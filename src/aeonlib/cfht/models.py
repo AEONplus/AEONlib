@@ -6,7 +6,6 @@
 from __future__ import annotations
 
 from enum import Enum
-from typing import Annotated
 
 from aeonlib.cfht.base_model import CFHTBaseModel
 from aeonlib.cfht.types import DoubleValue
@@ -17,21 +16,17 @@ class AddSingleToSnrBlockRequest(CFHTBaseModel):
     model_config = ConfigDict(
         validate_by_name=True,
     )
-    runid: Annotated[
-        str | None, Field(description='Unique identifier of the science program.')
-    ] = None
-    snr_block_token: Annotated[
-        str | None,
-        Field(
-            description='Unique identifier of an existing SNR block to create the new observing\n group for.'
-        ),
-    ] = None
-    observing_group_token: Annotated[
-        str | None,
-        Field(
-            description='Unique identifier of the observing group. If an observing group target\n with this token already exists, it will be updated, otherwise it will be\n created.\n\n Must begin with the program token followed by a dash, e.g.\n 20AE01-0123456789'
-        ),
-    ] = None
+    runid: str | None = Field(
+        None, description='Unique identifier of the science program.'
+    )
+    snr_block_token: str | None = Field(
+        None,
+        description='Unique identifier of an existing SNR block to create the new observing\n group for.',
+    )
+    observing_group_token: str | None = Field(
+        None,
+        description='Unique identifier of the observing group. If an observing group target\n with this token already exists, it will be updated, otherwise it will be\n created.\n\n Must begin with the program token followed by a dash, e.g.\n 20AE01-0123456789',
+    )
 
 
 class Instrument(Enum):
@@ -64,13 +59,11 @@ class CatalogIdentifier(CFHTBaseModel):
     model_config = ConfigDict(
         validate_by_name=True,
     )
-    catalog: Annotated[str | None, Field(description='Catalog to reference.')] = None
-    identifier: Annotated[
-        str | None,
-        Field(
-            description='Valid identifier in the catalog.\n\n Note: this ID will contain a catalog name, because spacing matters in catalogs, the full ID for an object is like\n M    4. Catalog is M, id is identifier could be 4, but to reference m4, you need the spaces.\n\n NB: These identity values can not be set in fits headers because they do not have to conform to\n the length restrictions.'
-        ),
-    ] = None
+    catalog: str | None = Field(None, description='Catalog to reference.')
+    identifier: str | None = Field(
+        None,
+        description='Valid identifier in the catalog.\n\n Note: this ID will contain a catalog name, because spacing matters in catalogs, the full ID for an object is like\n M    4. Catalog is M, id is identifier could be 4, but to reference m4, you need the spaces.\n\n NB: These identity values can not be set in fits headers because they do not have to conform to\n the length restrictions.',
+    )
 
 
 class ConfigDithering(CFHTBaseModel):
@@ -126,12 +119,10 @@ class Duration(CFHTBaseModel):
         validate_by_name=True,
     )
     millis: int | None = None
-    display_unit: Annotated[
-        DisplayUnit | None,
-        Field(
-            description='Only needed for rendering UI, should display the duration using the units specified.\n If unset, assume DAYS'
-        ),
-    ] = None
+    display_unit: DisplayUnit | None = Field(
+        None,
+        description='Only needed for rendering UI, should display the duration using the units specified.\n If unset, assume DAYS',
+    )
 
 
 class DynamicExposureTimeLimit(CFHTBaseModel):
@@ -168,46 +159,33 @@ class ExposureDataAttribution(CFHTBaseModel):
         validate_by_name=True,
     )
     runid: str | None = None
-    observing_block_label: Annotated[
-        str | None,
-        Field(
-            description='If displaying the observing block to the user, this uniquely identifies it in the context\n of an observing group, i.e. OG3-2'
-        ),
-    ] = None
-    observing_block_label_int: Annotated[
-        int | None, Field(description='Label of the observing block')
-    ] = None
-    observing_block_token: Annotated[
-        str | None,
-        Field(
-            description='Token of the observing block this exposure is attributed to.'
-        ),
-    ] = None
-    observing_group_label: Annotated[
-        int | None,
-        Field(
-            description='Label of the observing group this exposure is attributed to.'
-        ),
-    ] = None
-    observing_group_token: Annotated[
-        str | None,
-        Field(
-            description='Token of the observing group this exposure is attributed to.'
-        ),
-    ] = None
-    observing_component_token: Annotated[
-        str | None,
-        Field(
-            description='Token of the observing component this exposure is attributed to.'
-        ),
-    ] = None
-    exposure_number: Annotated[
-        int | None, Field(description='exposure number this exposure is attributed to.')
-    ] = None
-    instrument_run: Annotated[
-        str | None, Field(description='the queue run this exposure was taken under')
-    ] = None
-    attributing_agency: Annotated[str | None, Field(description='the agency id')] = None
+    observing_block_label: str | None = Field(
+        None,
+        description='If displaying the observing block to the user, this uniquely identifies it in the context\n of an observing group, i.e. OG3-2',
+    )
+    observing_block_label_int: int | None = Field(
+        None, description='Label of the observing block'
+    )
+    observing_block_token: str | None = Field(
+        None, description='Token of the observing block this exposure is attributed to.'
+    )
+    observing_group_label: int | None = Field(
+        None, description='Label of the observing group this exposure is attributed to.'
+    )
+    observing_group_token: str | None = Field(
+        None, description='Token of the observing group this exposure is attributed to.'
+    )
+    observing_component_token: str | None = Field(
+        None,
+        description='Token of the observing component this exposure is attributed to.',
+    )
+    exposure_number: int | None = Field(
+        None, description='exposure number this exposure is attributed to.'
+    )
+    instrument_run: str | None = Field(
+        None, description='the queue run this exposure was taken under'
+    )
+    attributing_agency: str | None = Field(None, description='the agency id')
     tac_rank: int | None = None
     tac_grade: str | None = None
 
@@ -248,16 +226,12 @@ class ExposureStatusFile(CFHTBaseModel):
     model_config = ConfigDict(
         validate_by_name=True,
     )
-    absolute_path: Annotated[
-        str | None,
-        Field(
-            description='Absolute path to directory file is homed in. Starts with / and ends with /.'
-        ),
-    ] = None
-    base_name: Annotated[
-        str | None, Field(description='Name of file without extension')
-    ] = None
-    ext: Annotated[str | None, Field(description='Name of extenion including .')] = None
+    absolute_path: str | None = Field(
+        None,
+        description='Absolute path to directory file is homed in. Starts with / and ends with /.',
+    )
+    base_name: str | None = Field(None, description='Name of file without extension')
+    ext: str | None = Field(None, description='Name of extenion including .')
 
 
 class ExposureTime(CFHTBaseModel):
@@ -280,16 +254,12 @@ class FixedTargetProperMotion(CFHTBaseModel):
     model_config = ConfigDict(
         validate_by_name=True,
     )
-    ra_mas: Annotated[
-        float | None,
-        Field(
-            description='Motion in the right ascension axis in milliarcseconds/year.'
-        ),
-    ] = None
-    dec_mas: Annotated[
-        float | None,
-        Field(description='Motion in the declination axis in milliarcseconds/year.'),
-    ] = None
+    ra_mas: float | None = Field(
+        None, description='Motion in the right ascension axis in milliarcseconds/year.'
+    )
+    dec_mas: float | None = Field(
+        None, description='Motion in the declination axis in milliarcseconds/year.'
+    )
 
 
 class GoogleProtobufAny(CFHTBaseModel):
@@ -297,26 +267,22 @@ class GoogleProtobufAny(CFHTBaseModel):
         extra='allow',
         validate_by_name=True,
     )
-    field_type: Annotated[
-        str | None,
-        Field(alias='@type', description='The type of the serialized message.'),
-    ] = None
+    field_type: str | None = Field(
+        None, alias='@type', description='The type of the serialized message.'
+    )
 
 
 class ITimeData(CFHTBaseModel):
     model_config = ConfigDict(
         validate_by_name=True,
     )
-    exposure_time_millis: Annotated[
-        int | None,
-        Field(description='Time spent collecting photons (in milliseconds).'),
-    ] = None
-    overhead_time_millis: Annotated[
-        int | None,
-        Field(
-            description='All other times required for taking the exposure (in milliseconds).'
-        ),
-    ] = None
+    exposure_time_millis: int | None = Field(
+        None, description='Time spent collecting photons (in milliseconds).'
+    )
+    overhead_time_millis: int | None = Field(
+        None,
+        description='All other times required for taking the exposure (in milliseconds).',
+    )
 
 
 class Tracking(Enum):
@@ -481,9 +447,9 @@ class InstrumentConfigurationDataWircamConfigurationData(CFHTBaseModel):
     )
     filter: Filter2 | None = None
     is_microdithering: bool | None = None
-    exposures_per_dp_position: Annotated[
-        int | None, Field(description='Must always be > 0')
-    ] = None
+    exposures_per_dp_position: int | None = Field(
+        None, description='Must always be > 0'
+    )
     accurate_pointing: bool | None = None
     defocus: float | None = None
     is_staring: bool | None = None
@@ -493,41 +459,35 @@ class Int32Value(CFHTBaseModel):
     model_config = ConfigDict(
         validate_by_name=True,
     )
-    value: Annotated[int | None, Field(description='The int32 value.')] = None
+    value: int | None = Field(None, description='The int32 value.')
 
 
 class Int64Value(CFHTBaseModel):
     model_config = ConfigDict(
         validate_by_name=True,
     )
-    value: Annotated[int | None, Field(description='The int64 value.')] = None
+    value: int | None = Field(None, description='The int64 value.')
 
 
 class LegacyReel(CFHTBaseModel):
     model_config = ConfigDict(
         validate_by_name=True,
     )
-    reel_og_token: Annotated[
-        str | None, Field(description='Token of the linked observing group.')
-    ] = None
-    delay: Annotated[
-        Duration | None,
-        Field(
-            description='Required wait after the observation of the linked observing group before\n this observing group can be observed.'
-        ),
-    ] = None
-    window: Annotated[
-        Duration | None,
-        Field(
-            description='Maximum allowed wait after the delay until this observing group can no\n longer be observed.'
-        ),
-    ] = None
-    reel_og_label: Annotated[
-        int | None,
-        Field(
-            description='Label of the observing group which must be observed before this one.\n\n storage: transient\n api_visibility: read only'
-        ),
-    ] = None
+    reel_og_token: str | None = Field(
+        None, description='Token of the linked observing group.'
+    )
+    delay: Duration | None = Field(
+        None,
+        description='Required wait after the observation of the linked observing group before\n this observing group can be observed.',
+    )
+    window: Duration | None = Field(
+        None,
+        description='Maximum allowed wait after the delay until this observing group can no\n longer be observed.',
+    )
+    reel_og_label: int | None = Field(
+        None,
+        description='Label of the observing group which must be observed before this one.\n\n storage: transient\n api_visibility: read only',
+    )
 
 
 class ListOfIdentifiers(CFHTBaseModel):
@@ -551,88 +511,63 @@ class ObservingBlockConditionRequisite(CFHTBaseModel):
     model_config = ConfigDict(
         validate_by_name=True,
     )
-    requisite_observing_block_index: Annotated[
-        int | None,
-        Field(
-            description='This should match the index of the observing block in the\n read_observing_block list.'
-        ),
-    ] = None
-    wait_period_min_millis: Annotated[
-        int | None,
-        Field(
-            description='Minimum time to wait after requisite observing block exposure has\n been taken.'
-        ),
-    ] = None
-    wait_period_millis: Annotated[
-        int | None,
-        Field(
-            description='Optimal to wait after requisite observing block exposure has\n been taken.'
-        ),
-    ] = None
-    wait_period_max_millis: Annotated[
-        int | None,
-        Field(
-            description='Minimum time to wait after requisite observing block exposure has\n been taken.'
-        ),
-    ] = None
-    unbounded: Annotated[
-        bool | None,
-        Field(
-            description='If this observation can happen any time after the requisite.'
-        ),
-    ] = None
+    requisite_observing_block_index: int | None = Field(
+        None,
+        description='This should match the index of the observing block in the\n read_observing_block list.',
+    )
+    wait_period_min_millis: int | None = Field(
+        None,
+        description='Minimum time to wait after requisite observing block exposure has\n been taken.',
+    )
+    wait_period_millis: int | None = Field(
+        None,
+        description='Optimal to wait after requisite observing block exposure has\n been taken.',
+    )
+    wait_period_max_millis: int | None = Field(
+        None,
+        description='Minimum time to wait after requisite observing block exposure has\n been taken.',
+    )
+    unbounded: bool | None = Field(
+        None, description='If this observation can happen any time after the requisite.'
+    )
 
 
 class ObservingBlockConditionWindow(CFHTBaseModel):
     model_config = ConfigDict(
         validate_by_name=True,
     )
-    observe_after: Annotated[
-        int | None,
-        Field(
-            description='Start of the observation window, in Unix time milliseconds.'
-        ),
-    ] = None
-    observe_before: Annotated[
-        int | None,
-        Field(description='End of the observation window, in Unix time milliseconds.'),
-    ] = None
+    observe_after: int | None = Field(
+        None, description='Start of the observation window, in Unix time milliseconds.'
+    )
+    observe_before: int | None = Field(
+        None, description='End of the observation window, in Unix time milliseconds.'
+    )
 
 
 class ObservingBlockObservingComponent(CFHTBaseModel):
     model_config = ConfigDict(
         validate_by_name=True,
     )
-    target_token: Annotated[
-        str | None,
-        Field(
-            description='Unique identifier of the target used in this observing component.\n\n When creating or updating an observing group, this must be an\n existing target, or on the map of the request to be created.'
-        ),
-    ] = None
-    observing_template_token: Annotated[
-        str | None,
-        Field(
-            description='Unique identifier of the observing template used in this\n observing component.\n\n When creating or updating an observing group, this must be an\n existing observing template, or on the map of the request to be\n created.'
-        ),
-    ] = None
-    target_label: Annotated[
-        int | None,
-        Field(
-            description='Label of the target used in this observing component.\n This value is only set on the read_observing_block.\n\n api_visibility: read only'
-        ),
-    ] = None
-    observing_template_label: Annotated[
-        int | None,
-        Field(
-            description='Label of the observing template used in this observing component.\n This value is only set on the read_observing_block.\n\n api_visibility: read only'
-        ),
-    ] = None
-    snr_block_token: Annotated[
-        str | None,
-        Field(
-            description='Unique identifier of the SNR block used in this observing\n component, if any. Must be set if and only if the observing\n component uses a MegaCam cumulative SNR mode observing template.\n\n If this is set when creating or updating an observing group,\n the observing component will be tied to the SNR block with this\n token if it already exists, otherwise a new SNR block will be\n created using this token.'
-        ),
-    ] = None
+    target_token: str | None = Field(
+        None,
+        description='Unique identifier of the target used in this observing component.\n\n When creating or updating an observing group, this must be an\n existing target, or on the map of the request to be created.',
+    )
+    observing_template_token: str | None = Field(
+        None,
+        description='Unique identifier of the observing template used in this\n observing component.\n\n When creating or updating an observing group, this must be an\n existing observing template, or on the map of the request to be\n created.',
+    )
+    target_label: int | None = Field(
+        None,
+        description='Label of the target used in this observing component.\n This value is only set on the read_observing_block.\n\n api_visibility: read only',
+    )
+    observing_template_label: int | None = Field(
+        None,
+        description='Label of the observing template used in this observing component.\n This value is only set on the read_observing_block.\n\n api_visibility: read only',
+    )
+    snr_block_token: str | None = Field(
+        None,
+        description='Unique identifier of the SNR block used in this observing\n component, if any. Must be set if and only if the observing\n component uses a MegaCam cumulative SNR mode observing template.\n\n If this is set when creating or updating an observing group,\n the observing component will be tied to the SNR block with this\n token if it already exists, otherwise a new SNR block will be\n created using this token.',
+    )
 
 
 class ObservingGroupPriority(Enum):
@@ -711,24 +646,18 @@ class ObservingGroupDataObservingBlock(CFHTBaseModel):
     model_config = ConfigDict(
         validate_by_name=True,
     )
-    observing_component: Annotated[
-        list[ObservingBlockObservingComponent] | None,
-        Field(
-            description='List of observing components that comprise this observing block.'
-        ),
-    ] = None
-    token: Annotated[
-        str | None,
-        Field(
-            description='Unique identifier for the observing block.\n\n api_visibility: operations read only'
-        ),
-    ] = None
-    label: Annotated[
-        int | None,
-        Field(
-            description='Index of the observing block within the program, set by the system\n automatically. Used for reference in communications with QSO staff.\n\n storage: transient\n api_visibility: read only'
-        ),
-    ] = None
+    observing_component: list[ObservingBlockObservingComponent] | None = Field(
+        None,
+        description='List of observing components that comprise this observing block.',
+    )
+    token: str | None = Field(
+        None,
+        description='Unique identifier for the observing block.\n\n api_visibility: operations read only',
+    )
+    label: int | None = Field(
+        None,
+        description='Index of the observing block within the program, set by the system\n automatically. Used for reference in communications with QSO staff.\n\n storage: transient\n api_visibility: read only',
+    )
 
 
 class ObservingGroupDeleteResponse(CFHTBaseModel):
@@ -751,53 +680,43 @@ class OffsetCoordinate(CFHTBaseModel):
     model_config = ConfigDict(
         validate_by_name=True,
     )
-    ra_offset: Annotated[
-        float | None,
-        Field(
-            description='Offset in the Right Ascension axis in arcsec of degrees.',
-            ge=-1296000.0,
-            le=1296000.0,
-            title='Right Ascension Offset',
-        ),
-    ] = None
-    dec_offset: Annotated[
-        float | None,
-        Field(
-            description='Offset in the Declination axis in arcsec of degrees.',
-            ge=-324000.0,
-            le=324000.0,
-            title='Declination Offset',
-        ),
-    ] = None
-    exposure_number: Annotated[
-        int | None, Field(description='Exposure number', le=99, title='Exposure number')
-    ] = None
+    ra_offset: float | None = Field(
+        None,
+        description='Offset in the Right Ascension axis in arcsec of degrees.',
+        ge=-1296000.0,
+        le=1296000.0,
+        title='Right Ascension Offset',
+    )
+    dec_offset: float | None = Field(
+        None,
+        description='Offset in the Declination axis in arcsec of degrees.',
+        ge=-324000.0,
+        le=324000.0,
+        title='Declination Offset',
+    )
+    exposure_number: int | None = Field(
+        None, description='Exposure number', le=99, title='Exposure number'
+    )
 
 
 class PhaseScheduleObservingGroupPhaseSchedule(CFHTBaseModel):
     model_config = ConfigDict(
         validate_by_name=True,
     )
-    earliest_observe_date_millis: Annotated[
-        int | None,
-        Field(description='The earliest moment to observe, in Unix time milliseconds.'),
-    ] = None
-    tolerance: Annotated[
-        Duration | None,
-        Field(
-            description='The amount of time before or after earliest_observe_date_millis that\n the initial observation can be made.'
-        ),
-    ] = None
-    period: Annotated[
-        Duration | None,
-        Field(description='The amount of time to wait between each iteration.'),
-    ] = None
-    period_tolerance: Annotated[
-        Duration | None,
-        Field(
-            description='The amount of time before or after the period that each iteration\n can be made.'
-        ),
-    ] = None
+    earliest_observe_date_millis: int | None = Field(
+        None, description='The earliest moment to observe, in Unix time milliseconds.'
+    )
+    tolerance: Duration | None = Field(
+        None,
+        description='The amount of time before or after earliest_observe_date_millis that\n the initial observation can be made.',
+    )
+    period: Duration | None = Field(
+        None, description='The amount of time to wait between each iteration.'
+    )
+    period_tolerance: Duration | None = Field(
+        None,
+        description='The amount of time before or after the period that each iteration\n can be made.',
+    )
 
 
 class PhotometryAperture(CFHTBaseModel):
@@ -805,9 +724,9 @@ class PhotometryAperture(CFHTBaseModel):
         validate_by_name=True,
     )
     optimal_aperture: bool | None = None
-    fixed_aperture: Annotated[
-        float | None, Field(description='Radius of the aperture in arcsec')
-    ] = None
+    fixed_aperture: float | None = Field(
+        None, description='Radius of the aperture in arcsec'
+    )
     ninety_six_percent_flux_aperture: bool | None = None
 
 
@@ -820,15 +739,13 @@ class PointingOffsetData(CFHTBaseModel):
     offset: OffsetCoordinate | None = None
     label: int | None = None
     version: int | None = None
-    user_token: Annotated[
-        str | None,
-        Field(
-            description='this is the PI of the program that this entity will be recorded for\nif null should be derived using the program_data.contact_info.user_token\nif null, then a system ?? gross'
-        ),
-    ] = None
-    instrument: Annotated[
-        Instrument | None, Field(description='the instrument for the pointing')
-    ] = None
+    user_token: str | None = Field(
+        None,
+        description='this is the PI of the program that this entity will be recorded for\nif null should be derived using the program_data.contact_info.user_token\nif null, then a system ?? gross',
+    )
+    instrument: Instrument | None = Field(
+        None, description='the instrument for the pointing'
+    )
     is_system: bool | None = None
 
 
@@ -862,9 +779,9 @@ class PointingOffsetUpdateRequest(CFHTBaseModel):
     model_config = ConfigDict(
         validate_by_name=True,
     )
-    runid: Annotated[
-        str | None, Field(description='Unique identifier your science program.')
-    ] = None
+    runid: str | None = Field(
+        None, description='Unique identifier your science program.'
+    )
     token: str | None = None
     lock_version: Int32Value | None = None
     entity: PointingOffsetData | None = None
@@ -969,21 +886,19 @@ class SkyCoordinate(CFHTBaseModel):
     model_config = ConfigDict(
         validate_by_name=True,
     )
-    ra: Annotated[
-        float | None,
-        Field(
-            description='Right Ascension in degrees.', le=360.0, title='Right Ascension'
-        ),
-    ] = None
-    dec: Annotated[
-        float | None,
-        Field(
-            description='Declination in degrees.',
-            ge=-90.0,
-            le=90.0,
-            title='Declination',
-        ),
-    ] = None
+    ra: float | None = Field(
+        None,
+        description='Right Ascension in degrees.',
+        le=360.0,
+        title='Right Ascension',
+    )
+    dec: float | None = Field(
+        None,
+        description='Declination in degrees.',
+        ge=-90.0,
+        le=90.0,
+        title='Declination',
+    )
 
 
 class SpirouStatusExposureMeterProcessingResult(CFHTBaseModel):
@@ -993,7 +908,7 @@ class SpirouStatusExposureMeterProcessingResult(CFHTBaseModel):
     flux: float | None = None
     snr: float | None = None
     mid_exposure_date_millis: float | None = None
-    spemsnr: Annotated[float | None, Field(description='Calculated SNR')] = None
+    spemsnr: float | None = Field(None, description='Calculated SNR')
     spemsnrc: float | None = None
 
 
@@ -1010,7 +925,7 @@ class SpirouStatusGuiderProcessingResult(CFHTBaseModel):
     star_to_null_position_offset_y: float | None = None
     magnitude_estimate: float | None = None
     seeing_estimate: float | None = None
-    sgisust: Annotated[str | None, Field(description='per  160676372')] = None
+    sgisust: str | None = Field(None, description='per  160676372')
     sggdst: str | None = None
     sgfrmrt: float | None = None
     sgetime: float | None = None
@@ -1065,24 +980,18 @@ class Status(CFHTBaseModel):
     model_config = ConfigDict(
         validate_by_name=True,
     )
-    code: Annotated[
-        int | None,
-        Field(
-            description='The status code, which should be an enum value of [google.rpc.Code][google.rpc.Code].'
-        ),
-    ] = None
-    message: Annotated[
-        str | None,
-        Field(
-            description='A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the [google.rpc.Status.details][google.rpc.Status.details] field, or localized by the client.'
-        ),
-    ] = None
-    details: Annotated[
-        list[GoogleProtobufAny] | None,
-        Field(
-            description='A list of messages that carry the error details.  There is a common set of message types for APIs to use.'
-        ),
-    ] = None
+    code: int | None = Field(
+        None,
+        description='The status code, which should be an enum value of [google.rpc.Code][google.rpc.Code].',
+    )
+    message: str | None = Field(
+        None,
+        description='A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the [google.rpc.Status.details][google.rpc.Status.details] field, or localized by the client.',
+    )
+    details: list[GoogleProtobufAny] | None = Field(
+        None,
+        description='A list of messages that carry the error details.  There is a common set of message types for APIs to use.',
+    )
 
 
 class SubTotalsData(CFHTBaseModel):
@@ -1095,88 +1004,62 @@ class SubTotalsData(CFHTBaseModel):
     child_count: RollupValue | None = None
     etime_configured: RollupValue | None = None
     overhead_time_configured: RollupValue | None = None
-    completeness: Annotated[
-        float | None, Field(description='Percentage completed for the entity.')
-    ] = None
+    completeness: float | None = Field(
+        None, description='Percentage completed for the entity.'
+    )
 
 
 class TargetDataFixedTarget(CFHTBaseModel):
     model_config = ConfigDict(
         validate_by_name=True,
     )
-    coordinate: Annotated[
-        SkyCoordinate | None,
-        Field(description='Coordinate for this target, specified in ICRS (ep=J2000).'),
-    ] = None
-    proper_motion: Annotated[
-        FixedTargetProperMotion | None,
-        Field(description='Proper motions for this target.'),
-    ] = None
-    computed_coordinate: Annotated[
-        SkyCoordinate | None,
-        Field(
-            description='Internal use only.\n The coordinate of the target at the time of observation,\n specified in ICRS (ep=J2000).\n\n storage: transient\n api_visibility: operations read only'
-        ),
-    ] = None
-    estimated_radial_velocity_kmps: Annotated[
-        DoubleValue | None,
-        Field(
-            description='Expected radial velocity of the target in kilometers/second.\n\n Used for targets observed with SPIRou.'
-        ),
-    ] = None
+    coordinate: SkyCoordinate | None = Field(
+        None, description='Coordinate for this target, specified in ICRS (ep=J2000).'
+    )
+    proper_motion: FixedTargetProperMotion | None = Field(
+        None, description='Proper motions for this target.'
+    )
+    computed_coordinate: SkyCoordinate | None = Field(
+        None,
+        description='Internal use only.\n The coordinate of the target at the time of observation,\n specified in ICRS (ep=J2000).\n\n storage: transient\n api_visibility: operations read only',
+    )
+    estimated_radial_velocity_kmps: DoubleValue | None = Field(
+        None,
+        description='Expected radial velocity of the target in kilometers/second.\n\n Used for targets observed with SPIRou.',
+    )
 
 
 class TargetDataMagnitude(CFHTBaseModel):
     model_config = ConfigDict(
         validate_by_name=True,
     )
-    u: Annotated[
-        DoubleValue | None, Field(alias='U', description='U-band magnitude')
-    ] = None
-    b: Annotated[
-        DoubleValue | None, Field(alias='B', description='B-band magnitude')
-    ] = None
-    v: Annotated[
-        DoubleValue | None,
-        Field(
-            alias='V',
-            description='V-band magnitude\n\n Required for targets observed with ESPaDonS.',
-        ),
-    ] = None
-    r: Annotated[
-        DoubleValue | None, Field(alias='R', description='R-band magnitude')
-    ] = None
-    i: Annotated[
-        DoubleValue | None, Field(alias='I', description='I-band magnitude')
-    ] = None
-    g: Annotated[
-        DoubleValue | None, Field(alias='G', description='G-band magnitude')
-    ] = None
-    j: Annotated[
-        DoubleValue | None, Field(alias='J', description='J-band magnitude')
-    ] = None
-    h: Annotated[
-        DoubleValue | None,
-        Field(
-            alias='H',
-            description='H-band magnitude\n\n Required for targets observed with SPIRou.',
-        ),
-    ] = None
-    k: Annotated[
-        DoubleValue | None, Field(alias='K', description='K-band magnitude')
-    ] = None
-    uu: Annotated[DoubleValue | None, Field(description='u-band magnitude')] = None
-    gg: Annotated[DoubleValue | None, Field(description='g-band magnitude')] = None
-    rr: Annotated[DoubleValue | None, Field(description='r-band magnitude')] = None
-    ii: Annotated[DoubleValue | None, Field(description='i-band magnitude')] = None
-    zz: Annotated[DoubleValue | None, Field(description='z-band magnitude')] = None
-    ab: Annotated[
-        DoubleValue | None,
-        Field(
-            alias='AB',
-            description='AB magnitude\n\n Required for targets observed with MegaCam.',
-        ),
-    ] = None
+    u: DoubleValue | None = Field(None, alias='U', description='U-band magnitude')
+    b: DoubleValue | None = Field(None, alias='B', description='B-band magnitude')
+    v: DoubleValue | None = Field(
+        None,
+        alias='V',
+        description='V-band magnitude\n\n Required for targets observed with ESPaDonS.',
+    )
+    r: DoubleValue | None = Field(None, alias='R', description='R-band magnitude')
+    i: DoubleValue | None = Field(None, alias='I', description='I-band magnitude')
+    g: DoubleValue | None = Field(None, alias='G', description='G-band magnitude')
+    j: DoubleValue | None = Field(None, alias='J', description='J-band magnitude')
+    h: DoubleValue | None = Field(
+        None,
+        alias='H',
+        description='H-band magnitude\n\n Required for targets observed with SPIRou.',
+    )
+    k: DoubleValue | None = Field(None, alias='K', description='K-band magnitude')
+    uu: DoubleValue | None = Field(None, description='u-band magnitude')
+    gg: DoubleValue | None = Field(None, description='g-band magnitude')
+    rr: DoubleValue | None = Field(None, description='r-band magnitude')
+    ii: DoubleValue | None = Field(None, description='i-band magnitude')
+    zz: DoubleValue | None = Field(None, description='z-band magnitude')
+    ab: DoubleValue | None = Field(
+        None,
+        alias='AB',
+        description='AB magnitude\n\n Required for targets observed with MegaCam.',
+    )
 
 
 class TargetDeleteResponse(CFHTBaseModel):
@@ -1191,63 +1074,49 @@ class TargetIdentifiers(CFHTBaseModel):
     model_config = ConfigDict(
         validate_by_name=True,
     )
-    catalog_identifier: Annotated[
-        dict[str, ListOfIdentifiers] | None,
-        Field(
-            description='All catalogs resolved by simbad for this target\n\n key: catalog name, catalog_identifier.key === catalog_identifier.get(key).catalog\n value: catalog identifier.'
-        ),
-    ] = None
+    catalog_identifier: dict[str, ListOfIdentifiers] | None = Field(
+        None,
+        description='All catalogs resolved by simbad for this target\n\n key: catalog name, catalog_identifier.key === catalog_identifier.get(key).catalog\n value: catalog identifier.',
+    )
     two_mass: CatalogIdentifier | None = None
     gaia1: CatalogIdentifier | None = None
     gaia2: CatalogIdentifier | None = None
-    resolved_catalog_identifier: Annotated[
-        CatalogIdentifier | None,
-        Field(
-            description='Contains the identifier returned by the resolution service which it determined was the\n catalog the lookup was searching in.'
-        ),
-    ] = None
+    resolved_catalog_identifier: CatalogIdentifier | None = Field(
+        None,
+        description='Contains the identifier returned by the resolution service which it determined was the\n catalog the lookup was searching in.',
+    )
 
 
 class TargetMonitoringObservingGroupTimeConstraint(CFHTBaseModel):
     model_config = ConfigDict(
         validate_by_name=True,
     )
-    number_of_iterations: Annotated[
-        int | None, Field(description='How many observations to take.')
-    ] = None
-    minimum_number_of_iterations: Annotated[
-        int | None,
-        Field(
-            description='Minimum number of observations which still provides science value.\n\n If weather becomes an issue, this is used to determine if additional\n observations should be tried, or the whole observing group aborted\n to prioritize other observations.\n\n Cannot be greater than requested number of iterations.'
-        ),
-    ] = None
-    time_interval: Annotated[
-        Duration | None, Field(description='The time interval between observations.')
-    ] = None
-    time_interval_tolerance_min: Annotated[
-        Duration | None,
-        Field(
-            description='How much earlier an iteration can be observed before the time\n interval has elapsed.\n\n At least one of tolerance before or after must be non-zero.'
-        ),
-    ] = None
-    time_interval_tolerance_max: Annotated[
-        Duration | None,
-        Field(
-            description='How much later an iteration can be observed after the time interval\n has elapsed.\n\n At least one of tolerance before or after must be non-zero.'
-        ),
-    ] = None
-    t0_millis: Annotated[
-        int | None,
-        Field(
-            description="Time the observing group should start being observed, in Unix time\n milliseconds.\n\n If omitted, CFHT will start observing at the QC's discretion."
-        ),
-    ] = None
-    within_same_camera_run: Annotated[
-        bool | None,
-        Field(
-            description='Whether all iterations need to occur within the same camera run.'
-        ),
-    ] = None
+    number_of_iterations: int | None = Field(
+        None, description='How many observations to take.'
+    )
+    minimum_number_of_iterations: int | None = Field(
+        None,
+        description='Minimum number of observations which still provides science value.\n\n If weather becomes an issue, this is used to determine if additional\n observations should be tried, or the whole observing group aborted\n to prioritize other observations.\n\n Cannot be greater than requested number of iterations.',
+    )
+    time_interval: Duration | None = Field(
+        None, description='The time interval between observations.'
+    )
+    time_interval_tolerance_min: Duration | None = Field(
+        None,
+        description='How much earlier an iteration can be observed before the time\n interval has elapsed.\n\n At least one of tolerance before or after must be non-zero.',
+    )
+    time_interval_tolerance_max: Duration | None = Field(
+        None,
+        description='How much later an iteration can be observed after the time interval\n has elapsed.\n\n At least one of tolerance before or after must be non-zero.',
+    )
+    t0_millis: int | None = Field(
+        None,
+        description="Time the observing group should start being observed, in Unix time\n milliseconds.\n\n If omitted, CFHT will start observing at the QC's discretion.",
+    )
+    within_same_camera_run: bool | None = Field(
+        None,
+        description='Whether all iterations need to occur within the same camera run.',
+    )
 
 
 class View(Enum):
@@ -1261,24 +1130,18 @@ class TargetTimeData(CFHTBaseModel):
     )
     requested_integration_time: ITimeData | None = None
     actual_integration_time: ITimeData | None = None
-    view: Annotated[
-        View | None,
-        Field(
-            description='Which time clients should prefer showing users when presenting a single integration time for this data.\n\nREQUESTED - prefer requested_integration_time\nACTUAL - prefer actual_integration_time'
-        ),
-    ] = None
-    exposure_count: Annotated[
-        int | None,
-        Field(
-            description='The total number of exposures represented by the values here.\n\nThis value is the same for both views.'
-        ),
-    ] = None
-    child_count: Annotated[
-        int | None,
-        Field(
-            description='The total number of child entities represented by the values here.\n\nIf this is a program, these are observing groups.\nIf this is an observing group, these are observing blocks.\nIf this is an observing block, these are exposures.\n\nUseful for e.g. seeing the number of iterations configuredor completed on an Observing Group.\nThis value is the same for both views.'
-        ),
-    ] = None
+    view: View | None = Field(
+        None,
+        description='Which time clients should prefer showing users when presenting a single integration time for this data.\n\nREQUESTED - prefer requested_integration_time\nACTUAL - prefer actual_integration_time',
+    )
+    exposure_count: int | None = Field(
+        None,
+        description='The total number of exposures represented by the values here.\n\nThis value is the same for both views.',
+    )
+    child_count: int | None = Field(
+        None,
+        description='The total number of child entities represented by the values here.\n\nIf this is a program, these are observing groups.\nIf this is an observing group, these are observing blocks.\nIf this is an observing block, these are exposures.\n\nUseful for e.g. seeing the number of iterations configuredor completed on an Observing Group.\nThis value is the same for both views.',
+    )
 
 
 class TelescopePatternDataConfig(CFHTBaseModel):
@@ -1287,9 +1150,9 @@ class TelescopePatternDataConfig(CFHTBaseModel):
     )
     name: str | None = None
     description: str | None = None
-    charge_model: Annotated[
-        str | None, Field(description='Used for calculating cost for this pattern')
-    ] = None
+    charge_model: str | None = Field(
+        None, description='Used for calculating cost for this pattern'
+    )
     dithering: ConfigDithering | None = None
     nodding: ConfigNodding | None = None
     scale: float | None = None
@@ -1319,16 +1182,13 @@ class TelescopePatternDataOffset(CFHTBaseModel):
     model_config = ConfigDict(
         validate_by_name=True,
     )
-    exposure_number: Annotated[
-        int | None,
-        Field(
-            description='TODO: deprecate, no need to have duplicate information here.'
-        ),
-    ] = None
+    exposure_number: int | None = Field(
+        None, description='TODO: deprecate, no need to have duplicate information here.'
+    )
     offset: OffsetCoordinate | None = None
-    type: Annotated[
-        Type | None, Field(description='For dithering patterns type is always target')
-    ] = None
+    type: Type | None = Field(
+        None, description='For dithering patterns type is always target'
+    )
 
 
 class TelescopePatternDeleteResponse(CFHTBaseModel):
@@ -1354,56 +1214,51 @@ class TimeAccountingData(CFHTBaseModel):
     charged_time: TargetTimeData | None = None
     validated_time_on_sky: TargetTimeData | None = None
     time_on_sky: TargetTimeData | None = None
-    time_accounting_status: Annotated[
-        TimeAccountingStatus | None,
-        Field(description='Lifecycle state this entity is in.'),
-    ] = None
-    completion_ratio: Annotated[
-        float | None,
-        Field(
-            description='Entity completion ratio, representing how much of the time configured has been charged.\n\nEqual to total charged time (as requested) divided by total configured time. For programs, if the total configured time is greater than the time allocated to the program, we divide by the time allocated instead.\nNote that if a program has INACTIVE observing groups that already have charged time, this could result in an inflated value here.',
-            le=1.0,
-        ),
-    ] = None
+    time_accounting_status: TimeAccountingStatus | None = Field(
+        None, description='Lifecycle state this entity is in.'
+    )
+    completion_ratio: float | None = Field(
+        None,
+        description='Entity completion ratio, representing how much of the time configured has been charged.\n\nEqual to total charged time (as requested) divided by total configured time. For programs, if the total configured time is greater than the time allocated to the program, we divide by the time allocated instead.\nNote that if a program has INACTIVE observing groups that already have charged time, this could result in an inflated value here.',
+        le=1.0,
+    )
 
 
 class TimeConstraint(CFHTBaseModel):
     model_config = ConfigDict(
         validate_by_name=True,
     )
-    window: Annotated[
-        list[ObservingBlockConditionWindow] | None,
-        Field(
-            description='Time windows during which the observation can be made.\n\n Windows can not overlap, and will always be stored in temporal order.'
-        ),
-    ] = None
+    window: list[ObservingBlockConditionWindow] | None = Field(
+        None,
+        description='Time windows during which the observation can be made.\n\n Windows can not overlap, and will always be stored in temporal order.',
+    )
 
 
 class UpdateProgramCommentRequest(CFHTBaseModel):
     model_config = ConfigDict(
         validate_by_name=True,
     )
-    runid: Annotated[
-        str | None, Field(description='Unique identifier for your science program')
-    ] = None
-    comment: Annotated[
-        str | None, Field(description='Comment set by the PI for the CFHT QSO Team')
-    ] = None
+    runid: str | None = Field(
+        None, description='Unique identifier for your science program'
+    )
+    comment: str | None = Field(
+        None, description='Comment set by the PI for the CFHT QSO Team'
+    )
 
 
 class UpdateProgramCommentsRequest(CFHTBaseModel):
     model_config = ConfigDict(
         validate_by_name=True,
     )
-    runid: Annotated[
-        str | None, Field(description='Unique identifier for your science program')
-    ] = None
-    program_comment: Annotated[
-        str | None, Field(description='Comment set by the PI for the CFHT QSO Team')
-    ] = None
-    operations_comment: Annotated[
-        str | None, Field(description='Comment set by the CFHT QSO Team')
-    ] = None
+    runid: str | None = Field(
+        None, description='Unique identifier for your science program'
+    )
+    program_comment: str | None = Field(
+        None, description='Comment set by the PI for the CFHT QSO Team'
+    )
+    operations_comment: str | None = Field(
+        None, description='Comment set by the CFHT QSO Team'
+    )
 
 
 class UpenaProcessingResultH2oMm(CFHTBaseModel):
@@ -1768,10 +1623,9 @@ class InstrumentConfigurationDataSitelleConfigurationData(CFHTBaseModel):
     filter: Filter1 | None = None
     binning: Binning1 | None = None
     resolution: int | None = None
-    snrwavelength: Annotated[
-        float | None,
-        Field(description='This should be on target too , sitell, espedons, spirou'),
-    ] = None
+    snrwavelength: float | None = Field(
+        None, description='This should be on target too , sitell, espedons, spirou'
+    )
     calibration: SitelleConfigurationDataCalibration | None = None
     resolution_mode: ResolutionMode | None = None
     needs_precision: bool | None = None
@@ -1783,24 +1637,21 @@ class InstrumentConfigurationDataSpirouConfigurationData(CFHTBaseModel):
     model_config = ConfigDict(
         validate_by_name=True,
     )
-    template_name: Annotated[str | None, Field(description='Deprecated fields')] = None
+    template_name: str | None = Field(None, description='Deprecated fields')
     observing_mode: ObservingMode1 | None = None
     stokes_parameter: StokesParameter | None = None
     mode: Mode | None = None
     sky_observation: SkyObservation | None = None
-    number_of_sequences: Annotated[
-        int | None,
-        Field(
-            description='Each sequence is 1 exposure for Star mode and 4 exposures for ObservingMode'
-        ),
-    ] = None
-    use_snr: Annotated[
-        bool | None, Field(description='when true - use SNR for stoping exposures')
-    ] = None
-    sky_etime_millis: Annotated[
-        Int64Value | None,
-        Field(description='Used to override the etime for the sky_observation'),
-    ] = None
+    number_of_sequences: int | None = Field(
+        None,
+        description='Each sequence is 1 exposure for Star mode and 4 exposures for ObservingMode',
+    )
+    use_snr: bool | None = Field(
+        None, description='when true - use SNR for stoping exposures'
+    )
+    sky_etime_millis: Int64Value | None = Field(
+        None, description='Used to override the etime for the sky_observation'
+    )
 
 
 class MegacamConfigurationDataPhotometry(CFHTBaseModel):
@@ -1815,89 +1666,68 @@ class MovingTargetEphemeris(CFHTBaseModel):
     model_config = ConfigDict(
         validate_by_name=True,
     )
-    mjd: Annotated[
-        float | None,
-        Field(
-            description='Modified Julian date when the target is at this coordinate.'
-        ),
-    ] = None
-    coordinate: Annotated[
-        SkyCoordinate | None,
-        Field(
-            description='Coordinate for this target at this time, specified in\n ICRS (ep=J2000).'
-        ),
-    ] = None
-    computed_coordinate: Annotated[
-        SkyCoordinate | None,
-        Field(
-            description='Internal use only.\n The coordinate of the target at the time of observation,\n specified in ICRS (ep=J2000).\n\n storage: transient\n api_visibility: operations read only'
-        ),
-    ] = None
+    mjd: float | None = Field(
+        None, description='Modified Julian date when the target is at this coordinate.'
+    )
+    coordinate: SkyCoordinate | None = Field(
+        None,
+        description='Coordinate for this target at this time, specified in\n ICRS (ep=J2000).',
+    )
+    computed_coordinate: SkyCoordinate | None = Field(
+        None,
+        description='Internal use only.\n The coordinate of the target at the time of observation,\n specified in ICRS (ep=J2000).\n\n storage: transient\n api_visibility: operations read only',
+    )
 
 
 class ObservingBlockCondition(CFHTBaseModel):
     model_config = ConfigDict(
         validate_by_name=True,
     )
-    pre_requisite: Annotated[
-        list[ObservingBlockConditionRequisite] | None,
-        Field(
-            description='Pre-requisite conditions before each observing block can be started.\n The index of items in this list corresponds directly to the index of the\n observing block on the observing group i.e. this list is one-to-one with\n read_observing_block.'
-        ),
-    ] = None
-    window: Annotated[
-        list[ObservingBlockConditionWindow] | None,
-        Field(
-            description='Time windows during which the observing block can be observed.\n\n Windows can not overlap, and will always be stored in temporal order.'
-        ),
-    ] = None
+    pre_requisite: list[ObservingBlockConditionRequisite] | None = Field(
+        None,
+        description='Pre-requisite conditions before each observing block can be started.\n The index of items in this list corresponds directly to the index of the\n observing block on the observing group i.e. this list is one-to-one with\n read_observing_block.',
+    )
+    window: list[ObservingBlockConditionWindow] | None = Field(
+        None,
+        description='Time windows during which the observing block can be observed.\n\n Windows can not overlap, and will always be stored in temporal order.',
+    )
 
 
 class ObservingGroupContext(CFHTBaseModel):
     model_config = ConfigDict(
         validate_by_name=True,
     )
-    iteration_count: Annotated[
-        int | None,
-        Field(
-            description='The iteration number this object was part of in the observing group'
-        ),
-    ] = None
-    iteration_total: Annotated[
-        int | None,
-        Field(
-            description='The total number of iterations requested for the observing group'
-        ),
-    ] = None
-    iteration_minimum: Annotated[
-        int | None,
-        Field(
-            description='Minimum number of iterations this OG needs to provide science value'
-        ),
-    ] = None
-    window: Annotated[
-        list[ObservingBlockConditionWindow] | None,
-        Field(description='Sorted by from past -> future on the observe_after key'),
-    ] = None
+    iteration_count: int | None = Field(
+        None,
+        description='The iteration number this object was part of in the observing group',
+    )
+    iteration_total: int | None = Field(
+        None,
+        description='The total number of iterations requested for the observing group',
+    )
+    iteration_minimum: int | None = Field(
+        None,
+        description='Minimum number of iterations this OG needs to provide science value',
+    )
+    window: list[ObservingBlockConditionWindow] | None = Field(
+        None, description='Sorted by from past -> future on the observe_after key'
+    )
     observing_group_token: str | None = None
     observing_group_priority: ObservingGroupPriority | None = None
     observing_group_state: ObservingGroupState | None = None
     observing_group_label: int | None = None
-    observing_group_version: Annotated[
-        int | None,
-        Field(description='Increments every time the observing group changes.'),
-    ] = None
+    observing_group_version: int | None = Field(
+        None, description='Increments every time the observing group changes.'
+    )
     legacy_reel: LegacyReel | None = None
     single: bool | None = None
     target_monitoring: TargetMonitoringObservingGroupTimeConstraint | None = None
     phase_schedule: PhaseScheduleObservingGroupPhaseSchedule | None = None
-    time_accounting: Annotated[
-        TimeAccountingData | None,
-        Field(
-            description='*\n TimeAccounting for the observing group.\n\n api_visibility: readonly'
-        ),
-    ] = None
-    exposure_type: Annotated[ExposureType | None, Field(alias='exposureType')] = None
+    time_accounting: TimeAccountingData | None = Field(
+        None,
+        description='*\n TimeAccounting for the observing group.\n\n api_visibility: readonly',
+    )
+    exposure_type: ExposureType | None = Field(None, alias='exposureType')
     use_group_dither_scheme: bool | None = None
 
 
@@ -1905,14 +1735,12 @@ class PhaseScheduleObservingGroup(CFHTBaseModel):
     model_config = ConfigDict(
         validate_by_name=True,
     )
-    observing_block: Annotated[
-        ObservingGroupDataObservingBlock | None,
-        Field(description='The observing block that is added once per iteration.'),
-    ] = None
-    phase_schedule: Annotated[
-        PhaseScheduleObservingGroupPhaseSchedule | None,
-        Field(description='The schedule that defines when each iteration can occur.'),
-    ] = None
+    observing_block: ObservingGroupDataObservingBlock | None = Field(
+        None, description='The observing block that is added once per iteration.'
+    )
+    phase_schedule: PhaseScheduleObservingGroupPhaseSchedule | None = Field(
+        None, description='The schedule that defines when each iteration can occur.'
+    )
 
 
 class ProgramData(CFHTBaseModel):
@@ -1923,26 +1751,21 @@ class ProgramData(CFHTBaseModel):
     abstract: str | None = None
     contact_info: ProgramDataContactInfo | None = None
     comment: list[ProgramDataComments] | None = None
-    sybase_pi_user_id: Annotated[str | None, Field(alias='sybasePiUserId')] = None
+    sybase_pi_user_id: str | None = Field(None, alias='sybasePiUserId')
     sub_totals: SubTotalsData | None = None
-    token: Annotated[
-        str | None,
-        Field(
-            description='Unique identifier for the program. Used interchangeably with "runid".'
-        ),
-    ] = None
+    token: str | None = Field(
+        None,
+        description='Unique identifier for the program. Used interchangeably with "runid".',
+    )
     time_allocation: list[AllocationData] | None = None
     release_date_millis: int | None = None
     metadata_release_date_millis: int | None = None
     comment_field: str | None = None
     program_type: ProgramType | None = None
     distribution_hash: str | None = None
-    time_accounting: Annotated[
-        TimeAccountingData | None,
-        Field(
-            description='TimeAccounting for the program.\n\n api_visibility: readonly'
-        ),
-    ] = None
+    time_accounting: TimeAccountingData | None = Field(
+        None, description='TimeAccounting for the program.\n\n api_visibility: readonly'
+    )
     operations_comment_field: str | None = None
     last_data_acquisition_notification_date_millis: int | None = None
     dynamic_exposure_time_limit: DynamicExposureTimeLimit | None = None
@@ -1961,56 +1784,45 @@ class TargetDataLinkedTargetIdentifiers(CFHTBaseModel):
     model_config = ConfigDict(
         validate_by_name=True,
     )
-    pi_confirmed_identifiers: Annotated[
-        TargetIdentifiers | None,
-        Field(
-            description='Ids confirmed by the PI through the K2 web UI, or other\n confirmation step.\n\n When absent, the PI never confirmed a linking for this target.'
-        ),
-    ] = None
-    custom_target: Annotated[
-        bool | None,
-        Field(
-            description='Used to indicate this is a target without known identifiers.'
-        ),
-    ] = None
+    pi_confirmed_identifiers: TargetIdentifiers | None = Field(
+        None,
+        description='Ids confirmed by the PI through the K2 web UI, or other\n confirmation step.\n\n When absent, the PI never confirmed a linking for this target.',
+    )
+    custom_target: bool | None = Field(
+        None, description='Used to indicate this is a target without known identifiers.'
+    )
 
 
 class TargetDataMovingTarget(CFHTBaseModel):
     model_config = ConfigDict(
         validate_by_name=True,
     )
-    ephemeris_point: Annotated[
-        list[MovingTargetEphemeris] | None,
-        Field(
-            description="The ephemerides that define the path of motion for the target.\n\n Must be provided using topocentric astrometric coordinates.\n Do not provide apparent coordinates.\n CFHT strongly recommends the use of JPL Horizons System for\n generating the proper coordinates. CFHT's observatory code is T14.\n\n At least five distinct positions must be provided that span the\n desired observing period. The first position should be well in\n advance of the observation. The positions do not need to be\n uniformly sampled throughout the desired observing period.\n\n The points will be interpolated to determine the position of the\n target at the time of observation, at which point there must be\n at least one ephemeris point defined in the past, and at least\n four defined in the future."
-        ),
-    ] = None
+    ephemeris_point: list[MovingTargetEphemeris] | None = Field(
+        None,
+        description="The ephemerides that define the path of motion for the target.\n\n Must be provided using topocentric astrometric coordinates.\n Do not provide apparent coordinates.\n CFHT strongly recommends the use of JPL Horizons System for\n generating the proper coordinates. CFHT's observatory code is T14.\n\n At least five distinct positions must be provided that span the\n desired observing period. The first position should be well in\n advance of the observation. The positions do not need to be\n uniformly sampled throughout the desired observing period.\n\n The points will be interpolated to determine the position of the\n target at the time of observation, at which point there must be\n at least one ephemeris point defined in the past, and at least\n four defined in the future.",
+    )
 
 
 class TargetMonitoringObservingGroup(CFHTBaseModel):
     model_config = ConfigDict(
         validate_by_name=True,
     )
-    observing_block: Annotated[
-        ObservingGroupDataObservingBlock | None,
-        Field(description='The observing block that is added once per iteration.'),
-    ] = None
-    time_constraint: Annotated[
-        TargetMonitoringObservingGroupTimeConstraint | None,
-        Field(description='The schedule that defines when each iteration can occur.'),
-    ] = None
+    observing_block: ObservingGroupDataObservingBlock | None = Field(
+        None, description='The observing block that is added once per iteration.'
+    )
+    time_constraint: TargetMonitoringObservingGroupTimeConstraint | None = Field(
+        None, description='The schedule that defines when each iteration can occur.'
+    )
 
 
 class TelescopePatternData(CFHTBaseModel):
     model_config = ConfigDict(
         validate_by_name=True,
     )
-    offsets: Annotated[
-        list[TelescopePatternDataOffset] | None,
-        Field(
-            description='Should only be set if manually specifying custom dithering patterns'
-        ),
-    ] = None
+    offsets: list[TelescopePatternDataOffset] | None = Field(
+        None,
+        description='Should only be set if manually specifying custom dithering patterns',
+    )
     config: TelescopePatternDataConfig | None = None
     token: str | None = None
     label: int | None = None
@@ -2072,16 +1884,13 @@ class EphemeridesUpdateRequest(CFHTBaseModel):
     model_config = ConfigDict(
         validate_by_name=True,
     )
-    runid: Annotated[
-        str | None, Field(description='Unique identifier of the science program.')
-    ] = None
-    token: Annotated[
-        str | None, Field(description='Unique identifier of the target.')
-    ] = None
-    ephemeris: Annotated[
-        list[MovingTargetEphemeris] | None,
-        Field(description='List of ephemerides to set on the target.'),
-    ] = None
+    runid: str | None = Field(
+        None, description='Unique identifier of the science program.'
+    )
+    token: str | None = Field(None, description='Unique identifier of the target.')
+    ephemeris: list[MovingTargetEphemeris] | None = Field(
+        None, description='List of ephemerides to set on the target.'
+    )
 
 
 class ExposureDataExposureStatus(CFHTBaseModel):
@@ -2102,28 +1911,25 @@ class ExposureDataExposureStatus(CFHTBaseModel):
     is_photometric: bool | None = None
     obs_comment: str | None = None
     seq_comment: str | None = None
-    actual_pointing: Annotated[
-        SkyCoordinate | None,
-        Field(
-            description='TODO: come up with word which means it was read from instruments, measured, observed, reported, etc.'
-        ),
-    ] = None
+    actual_pointing: SkyCoordinate | None = Field(
+        None,
+        description='TODO: come up with word which means it was read from instruments, measured, observed, reported, etc.',
+    )
     actual_sky: float | None = None
     actual_airmass: float | None = None
     actual_moondist: float | None = None
     observer_comment: str | None = None
     qc_comment: str | None = None
-    file: Annotated[
-        ExposureStatusFile | None,
-        Field(description='To read a file, simply absolute_path + base_name + ext.'),
-    ] = None
+    file: ExposureStatusFile | None = Field(
+        None, description='To read a file, simply absolute_path + base_name + ext.'
+    )
     credited_qcoordinator: str | None = None
     credited_observer: str | None = None
     grade: int | None = None
     read_obs_date_utc: str | None = None
     read_obs_date_hst: str | None = None
     read_actual_sky_name: str | None = None
-    ra: Annotated[str | None, Field(description='Values from headers')] = None
+    ra: str | None = Field(None, description='Values from headers')
     dec: str | None = None
     cmmtobs: str | None = None
     cmmtseq: str | None = None
@@ -2141,22 +1947,18 @@ class InstrumentConfigurationDataMegacamConfigurationData(CFHTBaseModel):
     )
     filter: Filter | None = None
     binning: Binning | None = None
-    is_dynamic_exposure_time: Annotated[
-        bool | None,
-        Field(
-            description="TODO: is this needed billy? Can we use presence of snr or not to decide?\n I THINK SO.  We have the capability to calculate SNR on every exposure, but we aren't necessarily doing SNR mode observations with everything"
-        ),
-    ] = None
+    is_dynamic_exposure_time: bool | None = Field(
+        None,
+        description="TODO: is this needed billy? Can we use presence of snr or not to decide?\n I THINK SO.  We have the capability to calculate SNR on every exposure, but we aren't necessarily doing SNR mode observations with everything",
+    )
     minimum_exposures: int | None = None
     min_exptime_ms: int | None = None
     max_exptime_ms: int | None = None
-    mag_ab: Annotated[
-        float | None,
-        Field(
-            alias='magAB',
-            description='TODO: interesting field here because associated with the target, but in the legacy mp snr mode, the mag is carried with the IC! so have to go back to this :(',
-        ),
-    ] = None
+    mag_ab: float | None = Field(
+        None,
+        alias='magAB',
+        description='TODO: interesting field here because associated with the target, but in the legacy mp snr mode, the mag is carried with the IC! so have to go back to this :(',
+    )
     snr_mode: SnrMode | None = None
     etc_photometry: MegacamConfigurationDataPhotometry | None = None
 
@@ -2165,101 +1967,71 @@ class ObservingGroupData(CFHTBaseModel):
     model_config = ConfigDict(
         validate_by_name=True,
     )
-    token: Annotated[
-        str | None, Field(description='Unique identifier for the observing group.')
-    ] = None
-    label: Annotated[
-        int | None,
-        Field(
-            description='Index of the observing group within the program, set by the system\n automatically. Used for reference in communications with QSO staff.\n\n storage: transient\n api_visibility: read only'
-        ),
-    ] = None
-    og_priority: Annotated[
-        OgPriority | None,
-        Field(
-            description='Priority of observing this observing group, relative to other observing\n groups within the same program.'
-        ),
-    ] = None
-    single_observing_group: Annotated[
-        SingleObservingGroup | None,
-        Field(description='The observing group has a single observing block.'),
-    ] = None
-    target_monitoring_observing_group: Annotated[
-        TargetMonitoringObservingGroup | None,
-        Field(
-            description='The observing group has multiple observing blocks driven by target\n monitoring constraints.'
-        ),
-    ] = None
-    phase_schedule_observing_group: Annotated[
-        PhaseScheduleObservingGroup | None,
-        Field(
-            description='The observing group multiple observing blocks driven by a phase\n schedule.'
-        ),
-    ] = None
-    read_observing_block: Annotated[
-        list[ObservingGroupDataObservingBlock] | None,
-        Field(
-            description='The observing blocks that have been created based on the entered\n configuration.\n\n api_visibility: read only'
-        ),
-    ] = None
-    observing_block_condition: Annotated[
-        dict[str, ObservingBlockCondition] | None,
-        Field(
-            description='The requirements that have been set for observing each observing blocks\n based on the entered configuration.\n\n api_visibility: read only'
-        ),
-    ] = None
-    minimum_observing_block_count: Annotated[
-        int | None,
-        Field(
-            description='This field is unused, please ignore.\n\n api_visibility: read only'
-        ),
-    ] = None
-    time_accounting: Annotated[
-        TimeAccountingData | None,
-        Field(
-            description='Time accounting information for the observing group.\n\n See the Time Accounting documentation for more details.\n\n api_visibility: readonly'
-        ),
-    ] = None
-    state: Annotated[
-        State | None,
-        Field(
-            description='State of the observing group, based off of the time accounting status.'
-        ),
-    ] = None
-    version: Annotated[
-        int | None,
-        Field(
-            description='Increments when this object updates.\n\n storage: transient\n api_visibility: read only, incremented by the server'
-        ),
-    ] = None
-    legacy_reel: Annotated[
-        LegacyReel | None,
-        Field(
-            description='Conditions the observation of this observing group on the observation of\n another observing group first.'
-        ),
-    ] = None
-    time_constraint: Annotated[
-        TimeConstraint | None,
-        Field(description='Constraints on when the observing group can be observed.'),
-    ] = None
-    target_type: Annotated[
-        TargetType | None,
-        Field(
-            description='This can be used to configure calibration observing groups. For internal\n use only.\n\n api_visibility: operations write only'
-        ),
-    ] = None
-    dither_scheme: Annotated[
-        DitherScheme | None,
-        Field(
-            description='Used to customize the order of observation when observing multiple\n targets with the same telescope pattern within this observing group.'
-        ),
-    ] = None
-    low_surface_brightness: Annotated[
-        bool | None,
-        Field(
-            description='Indicates the observing group uses low surface brightness (LSB) mode.with'
-        ),
-    ] = None
+    token: str | None = Field(
+        None, description='Unique identifier for the observing group.'
+    )
+    label: int | None = Field(
+        None,
+        description='Index of the observing group within the program, set by the system\n automatically. Used for reference in communications with QSO staff.\n\n storage: transient\n api_visibility: read only',
+    )
+    og_priority: OgPriority | None = Field(
+        None,
+        description='Priority of observing this observing group, relative to other observing\n groups within the same program.',
+    )
+    single_observing_group: SingleObservingGroup | None = Field(
+        None, description='The observing group has a single observing block.'
+    )
+    target_monitoring_observing_group: TargetMonitoringObservingGroup | None = Field(
+        None,
+        description='The observing group has multiple observing blocks driven by target\n monitoring constraints.',
+    )
+    phase_schedule_observing_group: PhaseScheduleObservingGroup | None = Field(
+        None,
+        description='The observing group multiple observing blocks driven by a phase\n schedule.',
+    )
+    read_observing_block: list[ObservingGroupDataObservingBlock] | None = Field(
+        None,
+        description='The observing blocks that have been created based on the entered\n configuration.\n\n api_visibility: read only',
+    )
+    observing_block_condition: dict[str, ObservingBlockCondition] | None = Field(
+        None,
+        description='The requirements that have been set for observing each observing blocks\n based on the entered configuration.\n\n api_visibility: read only',
+    )
+    minimum_observing_block_count: int | None = Field(
+        None,
+        description='This field is unused, please ignore.\n\n api_visibility: read only',
+    )
+    time_accounting: TimeAccountingData | None = Field(
+        None,
+        description='Time accounting information for the observing group.\n\n See the Time Accounting documentation for more details.\n\n api_visibility: readonly',
+    )
+    state: State | None = Field(
+        None,
+        description='State of the observing group, based off of the time accounting status.',
+    )
+    version: int | None = Field(
+        None,
+        description='Increments when this object updates.\n\n storage: transient\n api_visibility: read only, incremented by the server',
+    )
+    legacy_reel: LegacyReel | None = Field(
+        None,
+        description='Conditions the observation of this observing group on the observation of\n another observing group first.',
+    )
+    time_constraint: TimeConstraint | None = Field(
+        None, description='Constraints on when the observing group can be observed.'
+    )
+    target_type: TargetType | None = Field(
+        None,
+        description='This can be used to configure calibration observing groups. For internal\n use only.\n\n api_visibility: operations write only',
+    )
+    dither_scheme: DitherScheme | None = Field(
+        None,
+        description='Used to customize the order of observation when observing multiple\n targets with the same telescope pattern within this observing group.',
+    )
+    low_surface_brightness: bool | None = Field(
+        None,
+        description='Indicates the observing group uses low surface brightness (LSB) mode.with',
+    )
 
 
 class ObservingGroupListResponse(CFHTBaseModel):
@@ -2295,80 +2067,56 @@ class TargetData(CFHTBaseModel):
     model_config = ConfigDict(
         validate_by_name=True,
     )
-    token: Annotated[
-        str | None,
-        Field(
-            description='Unique identifier for the target.\n\n When creating a new target, this will be inferred from the request data\n if left blank here.\n\n Must begin with the program token followed by a dash, e.g.\n 20AE01-0123456789'
-        ),
-    ] = None
-    name: Annotated[
-        str | None,
-        Field(
-            description='Name for the target entered by PI, or primary name as resolved by CDS.\n\n Will become OBJECT in the FITS header.\n\n Required.\n Length limited to 39 characters.\n Allowed characters are letters, numbers, spaces, or any of:\n !@#$%^&*()_-+.,?/[]<>'
-        ),
-    ] = None
-    label: Annotated[
-        int | None,
-        Field(
-            description='Index of the target within the program, set by the system automatically.\n Used for reference to targets in communications with QSO staff.\n\n storage: transient\n api_visibility: read only'
-        ),
-    ] = None
-    version: Annotated[
-        int | None,
-        Field(
-            description='Increments when this object updates.\n\n storage: transient\n api_visibility: read only, incremented by the server'
-        ),
-    ] = None
-    fixed_target: Annotated[
-        TargetDataFixedTarget | None,
-        Field(
-            description='Used for a target at fixed coordinates, including any provided\n proper motion.'
-        ),
-    ] = None
-    moving_target: Annotated[
-        TargetDataMovingTarget | None,
-        Field(
-            description='Used for a target with motion defined by a list of ephemerides.'
-        ),
-    ] = None
-    magnitude: Annotated[
-        TargetDataMagnitude | None,
-        Field(description='The magnitude of the target for bands which are known.'),
-    ] = None
-    temperature_effective: Annotated[
-        float | None,
-        Field(
-            description='The estimated/measured effective temperature, in Kelvin.\n\n Required for targets observed with SPIRou or ESPaDOnS.\n Not used for MegaCam.'
-        ),
-    ] = None
-    standard_star: Annotated[
-        bool | None,
-        Field(
-            description='Whether the star is a "standard" star, to be observed each time other\n science targets are observed.\n\n Not used for MegaCam.'
-        ),
-    ] = None
-    linked_target_identifiers: Annotated[
-        TargetDataLinkedTargetIdentifiers | None,
-        Field(description='Identifiers linked to this target.'),
-    ] = None
-    finding_chart: Annotated[
-        list[FindingChartData] | None,
-        Field(
-            description='A read-only view of the finding charts for this target.\n To create or update finding charts, see the FindingChartService.\n\n storage: transient\n api_visibility: read only'
-        ),
-    ] = None
-    pointing_offset_token: Annotated[
-        str | None,
-        Field(
-            description='The token of a pointing offset which should be used when observing\n this target.\n\n To view or manage pointing offsets, see the PointingOffsetService.'
-        ),
-    ] = None
-    pointing_offset: Annotated[
-        PointingOffsetData | None,
-        Field(
-            description='A read-only view of the pointing offset which has been specified by\n pointing_offset_token.\n\n To view or manage pointing offsets, see the PointingOffsetService.\n\n storage: transient\n api_visibility: read only'
-        ),
-    ] = None
+    token: str | None = Field(
+        None,
+        description='Unique identifier for the target.\n\n When creating a new target, this will be inferred from the request data\n if left blank here.\n\n Must begin with the program token followed by a dash, e.g.\n 20AE01-0123456789',
+    )
+    name: str | None = Field(
+        None,
+        description='Name for the target entered by PI, or primary name as resolved by CDS.\n\n Will become OBJECT in the FITS header.\n\n Required.\n Length limited to 39 characters.\n Allowed characters are letters, numbers, spaces, or any of:\n !@#$%^&*()_-+.,?/[]<>',
+    )
+    label: int | None = Field(
+        None,
+        description='Index of the target within the program, set by the system automatically.\n Used for reference to targets in communications with QSO staff.\n\n storage: transient\n api_visibility: read only',
+    )
+    version: int | None = Field(
+        None,
+        description='Increments when this object updates.\n\n storage: transient\n api_visibility: read only, incremented by the server',
+    )
+    fixed_target: TargetDataFixedTarget | None = Field(
+        None,
+        description='Used for a target at fixed coordinates, including any provided\n proper motion.',
+    )
+    moving_target: TargetDataMovingTarget | None = Field(
+        None,
+        description='Used for a target with motion defined by a list of ephemerides.',
+    )
+    magnitude: TargetDataMagnitude | None = Field(
+        None, description='The magnitude of the target for bands which are known.'
+    )
+    temperature_effective: float | None = Field(
+        None,
+        description='The estimated/measured effective temperature, in Kelvin.\n\n Required for targets observed with SPIRou or ESPaDOnS.\n Not used for MegaCam.',
+    )
+    standard_star: bool | None = Field(
+        None,
+        description='Whether the star is a "standard" star, to be observed each time other\n science targets are observed.\n\n Not used for MegaCam.',
+    )
+    linked_target_identifiers: TargetDataLinkedTargetIdentifiers | None = Field(
+        None, description='Identifiers linked to this target.'
+    )
+    finding_chart: list[FindingChartData] | None = Field(
+        None,
+        description='A read-only view of the finding charts for this target.\n To create or update finding charts, see the FindingChartService.\n\n storage: transient\n api_visibility: read only',
+    )
+    pointing_offset_token: str | None = Field(
+        None,
+        description='The token of a pointing offset which should be used when observing\n this target.\n\n To view or manage pointing offsets, see the PointingOffsetService.',
+    )
+    pointing_offset: PointingOffsetData | None = Field(
+        None,
+        description='A read-only view of the pointing offset which has been specified by\n pointing_offset_token.\n\n To view or manage pointing offsets, see the PointingOffsetService.\n\n storage: transient\n api_visibility: read only',
+    )
 
 
 class TargetListResponse(CFHTBaseModel):
@@ -2393,30 +2141,24 @@ class TargetUpdateRequest(CFHTBaseModel):
     model_config = ConfigDict(
         validate_by_name=True,
     )
-    runid: Annotated[
-        str | None, Field(description='Unique identifier of the science program.')
-    ] = None
-    entity: Annotated[
-        TargetData | None, Field(description='Target data to be created or updated.')
-    ] = None
-    token: Annotated[
-        str | None,
-        Field(
-            description='Unique identifier of the target. If a target with this token already\n exists, it will be updated, otherwise it will be created.\n\n Must begin with the program token followed by a dash, e.g.\n 20AE01-0123456789'
-        ),
-    ] = None
-    lock_version: Annotated[
-        Int32Value | None,
-        Field(
-            description='If specified, the endpoint will use optimistic locking instead of last\n write wins. This should be set to the current version on entity.'
-        ),
-    ] = None
-    instrument: Annotated[
-        Instrument | None,
-        Field(
-            description='If specified, instrument-specific validation checks will be performed.'
-        ),
-    ] = None
+    runid: str | None = Field(
+        None, description='Unique identifier of the science program.'
+    )
+    entity: TargetData | None = Field(
+        None, description='Target data to be created or updated.'
+    )
+    token: str | None = Field(
+        None,
+        description='Unique identifier of the target. If a target with this token already\n exists, it will be updated, otherwise it will be created.\n\n Must begin with the program token followed by a dash, e.g.\n 20AE01-0123456789',
+    )
+    lock_version: Int32Value | None = Field(
+        None,
+        description='If specified, the endpoint will use optimistic locking instead of last\n write wins. This should be set to the current version on entity.',
+    )
+    instrument: Instrument | None = Field(
+        None,
+        description='If specified, instrument-specific validation checks will be performed.',
+    )
 
 
 class TargetUpdateResponse(CFHTBaseModel):
@@ -2476,46 +2218,36 @@ class ObservingTemplateData(CFHTBaseModel):
     model_config = ConfigDict(
         validate_by_name=True,
     )
-    instrument_configuration: Annotated[
-        InstrumentConfigurationData | None, Field(description='Next available ID 17')
-    ] = None
+    instrument_configuration: InstrumentConfigurationData | None = Field(
+        None, description='Next available ID 17'
+    )
     constraint: Constraint | None = None
     telescope_offset: TelescopePatternData | None = None
-    charge_model: Annotated[
-        str | None,
-        Field(
-            description='Used for calculating cost for this pattern\n Invokes code which reads the ExposureInstructions and\n attributes a cost to it.'
-        ),
-    ] = None
+    charge_model: str | None = Field(
+        None,
+        description='Used for calculating cost for this pattern\n Invokes code which reads the ExposureInstructions and\n attributes a cost to it.',
+    )
     itime: int | None = None
-    calculate_etime: Annotated[
-        ExposureTime | None,
-        Field(
-            description='int calculated_etime = 6;  /* from the ETC, can be different than the input etime */'
-        ),
-    ] = None
-    acquisition_time: Annotated[
-        ExposureTime | None,
-        Field(
-            description='SNR or E-Time per exposure  => therefore we do not need the ExposureTime message in each IC? question above as well'
-        ),
-    ] = None
+    calculate_etime: ExposureTime | None = Field(
+        None,
+        description='int calculated_etime = 6;  /* from the ETC, can be different than the input etime */',
+    )
+    acquisition_time: ExposureTime | None = Field(
+        None,
+        description='SNR or E-Time per exposure  => therefore we do not need the ExposureTime message in each IC? question above as well',
+    )
     token: str | None = None
-    associated_observing_blocks: Annotated[
-        list[BigInteger] | None,
-        Field(
-            description='When just creating an OT, this list is empty\n When this OT belongs to an OG, then any OBs in sybase that this OT is related too must be filled in.\n select * from blah where (select id from prg where prg\n Query to find related OBs is, select ob.* from ob, prg where ob.prg_id = prg.id and prg.runid=?     instrument_configuration.sybase_ic_id, constraint.sybase_cons_id\n\nselect ob.* from ob, prg, icseq where ob.prg_id = prg.id\nand prg.runid=<runid>\nand icseq.ob_id=ob.id and ob.con_id = <constraint.sybase_cons_id>\nand icseq.ic_id = <instrument_configuration.sybase_ic_id>;'
-        ),
-    ] = None
+    associated_observing_blocks: list[BigInteger] | None = Field(
+        None,
+        description='When just creating an OT, this list is empty\n When this OT belongs to an OG, then any OBs in sybase that this OT is related too must be filled in.\n select * from blah where (select id from prg where prg\n Query to find related OBs is, select ob.* from ob, prg where ob.prg_id = prg.id and prg.runid=?     instrument_configuration.sybase_ic_id, constraint.sybase_cons_id\n\nselect ob.* from ob, prg, icseq where ob.prg_id = prg.id\nand prg.runid=<runid>\nand icseq.ob_id=ob.id and ob.con_id = <constraint.sybase_cons_id>\nand icseq.ic_id = <instrument_configuration.sybase_ic_id>;',
+    )
     name: str | None = None
     total_exposure_count: int | None = None
     label: int | None = None
-    version: Annotated[
-        int | None,
-        Field(
-            description='Increments when this object updates\n\n storage: transient\n api_visibility: read only, incremented by the server'
-        ),
-    ] = None
+    version: int | None = Field(
+        None,
+        description='Increments when this object updates\n\n storage: transient\n api_visibility: read only, incremented by the server',
+    )
     telescope_pattern_token: str | None = None
     telescope_pattern_scale: float | None = None
     megacam_cumulative_snr_system_generated: bool | None = None
@@ -2537,12 +2269,10 @@ class ObservingTemplateUpdateRequest(CFHTBaseModel):
     runid: str | None = None
     observing_template_token: str | None = None
     observing_template: ObservingTemplateData | None = None
-    lock_version: Annotated[
-        Int32Value | None,
-        Field(
-            description='If specified, the endpoint will use optimistic locking instead of last write wins'
-        ),
-    ] = None
+    lock_version: Int32Value | None = Field(
+        None,
+        description='If specified, the endpoint will use optimistic locking instead of last write wins',
+    )
 
 
 class ObservingTemplateUpdateResponse(CFHTBaseModel):
@@ -2566,87 +2296,68 @@ class ExposureData(CFHTBaseModel):
     exposure_status: ExposureDataExposureStatus | None = None
     observing_template: ObservingTemplateData | None = None
     target_data: TargetData | None = None
-    observing_group_context: Annotated[
-        ObservingGroupContext | None,
-        Field(
-            description='Contains live data for the overall state of the observing group.'
-        ),
-    ] = None
-    all_derivations_complete: Annotated[
-        bool | None,
-        Field(
-            description='When false, there is data which is still being calculated for this exposure.\n\n Data can still be displayed, but the client should attempt to refresh the data.'
-        ),
-    ] = None
+    observing_group_context: ObservingGroupContext | None = Field(
+        None,
+        description='Contains live data for the overall state of the observing group.',
+    )
+    all_derivations_complete: bool | None = Field(
+        None,
+        description='When false, there is data which is still being calculated for this exposure.\n\n Data can still be displayed, but the client should attempt to refresh the data.',
+    )
     queue_run_id: str | None = None
     camera_run_id: str | None = None
     prg_run_id: str | None = None
     observing_component_token: str | None = None
     sub_totals: SubTotalsData | None = None
-    attribution: Annotated[
-        ExposureDataAttribution | None,
-        Field(
-            description='Allows exposures to be moved to different observing blocks\n\n As soon as an exposure is marked observed, this attribution is available'
-        ),
-    ] = None
-    version: Annotated[
-        int | None,
-        Field(
-            description='Increments when this object updates\n\n storage: transient\n api_visibility: read only, incremented by the server'
-        ),
-    ] = None
+    attribution: ExposureDataAttribution | None = Field(
+        None,
+        description='Allows exposures to be moved to different observing blocks\n\n As soon as an exposure is marked observed, this attribution is available',
+    )
+    version: int | None = Field(
+        None,
+        description='Increments when this object updates\n\n storage: transient\n api_visibility: read only, incremented by the server',
+    )
 
 
 class ObservingGroupUpdateRequest(CFHTBaseModel):
     model_config = ConfigDict(
         validate_by_name=True,
     )
-    runid: Annotated[
-        str | None, Field(description='Unique identifier of the science program.')
-    ] = None
-    token: Annotated[
-        str | None,
-        Field(
-            description='Unique identifier of the observing group. If an observing group target\n with this token already exists, it will be updated, otherwise it will be\n created.\n\n Must begin with the program token followed by a dash, e.g.\n 20AE01-0123456789'
-        ),
-    ] = None
-    entity: Annotated[
-        ObservingGroupData | None,
-        Field(description='Observing group data to be created or updated.'),
-    ] = None
-    target: Annotated[
-        dict[str, TargetData] | None,
-        Field(
-            description='If creating or updating targets with this request, set the data here.\n\n Key is the unique identifier of the target and must be prefixed with the runid.\n Value is the target data and must be valid. Otherwise, the whole request will fail.\n\n Observing components can then reference the unique identifier (the map key) in this same request.'
-        ),
-    ] = None
-    observing_template: Annotated[
-        dict[str, ObservingTemplateData] | None,
-        Field(
-            description='If creating or updating observing templates with this request, set the data here.\n\n Key is the unique identifier of the observing template and must be prefixed with the runid.\n Value is the observing template data and must be valid. Otherwise, the whole request will fail.\n\n Observing components can then reference the unique identifier (the map key) in this same request.'
-        ),
-    ] = None
-    lock_version: Annotated[
-        Int32Value | None,
-        Field(
-            description='If specified, the endpoint will use optimistic locking instead of last\n write wins. This should be set to the current version on entity.'
-        ),
-    ] = None
+    runid: str | None = Field(
+        None, description='Unique identifier of the science program.'
+    )
+    token: str | None = Field(
+        None,
+        description='Unique identifier of the observing group. If an observing group target\n with this token already exists, it will be updated, otherwise it will be\n created.\n\n Must begin with the program token followed by a dash, e.g.\n 20AE01-0123456789',
+    )
+    entity: ObservingGroupData | None = Field(
+        None, description='Observing group data to be created or updated.'
+    )
+    target: dict[str, TargetData] | None = Field(
+        None,
+        description='If creating or updating targets with this request, set the data here.\n\n Key is the unique identifier of the target and must be prefixed with the runid.\n Value is the target data and must be valid. Otherwise, the whole request will fail.\n\n Observing components can then reference the unique identifier (the map key) in this same request.',
+    )
+    observing_template: dict[str, ObservingTemplateData] | None = Field(
+        None,
+        description='If creating or updating observing templates with this request, set the data here.\n\n Key is the unique identifier of the observing template and must be prefixed with the runid.\n Value is the observing template data and must be valid. Otherwise, the whole request will fail.\n\n Observing components can then reference the unique identifier (the map key) in this same request.',
+    )
+    lock_version: Int32Value | None = Field(
+        None,
+        description='If specified, the endpoint will use optimistic locking instead of last\n write wins. This should be set to the current version on entity.',
+    )
 
 
 class SnrBlockDataSnrBlockObservingComponents(CFHTBaseModel):
     model_config = ConfigDict(
         validate_by_name=True,
     )
-    observing_component_token: Annotated[
-        str | None, Field(description='the observing component')
-    ] = None
-    observing_group_token: Annotated[
-        str | None, Field(description='should not be here, should be in the parent')
-    ] = None
-    is_primary: Annotated[bool | None, Field(description='is it the original oc?')] = (
-        None
+    observing_component_token: str | None = Field(
+        None, description='the observing component'
     )
+    observing_group_token: str | None = Field(
+        None, description='should not be here, should be in the parent'
+    )
+    is_primary: bool | None = Field(None, description='is it the original oc?')
     configured_exposures: int | None = None
     exposures: list[ExposureData] | None = None
     ob_label: int | None = None
@@ -2660,40 +2371,33 @@ class SnrBlockData(CFHTBaseModel):
     )
     token: str | None = None
     label: int | None = None
-    cumulative_snr: Annotated[
-        float | None,
-        Field(
-            description='the total snr achieved of all exposures\n  of all observing components of this snr block'
-        ),
-    ] = None
-    carry_forward_snr: Annotated[
-        float | None,
-        Field(
-            description='if the program is copied to a new program possibly for a new semester\n  the cumulative snr will be moved to the carry_forward_snr and the\n  carry forward snr will be counted in the cumulative snr of the new program'
-        ),
-    ] = None
+    cumulative_snr: float | None = Field(
+        None,
+        description='the total snr achieved of all exposures\n  of all observing components of this snr block',
+    )
+    carry_forward_snr: float | None = Field(
+        None,
+        description='if the program is copied to a new program possibly for a new semester\n  the cumulative snr will be moved to the carry_forward_snr and the\n  carry forward snr will be counted in the cumulative snr of the new program',
+    )
     observing_components: list[SnrBlockDataSnrBlockObservingComponents] | None = None
     version: int | None = None
-    requested_target_magnitude: Annotated[
-        float | None, Field(description='this will come from the target')
-    ] = None
-    requested_cumulative_snr: Annotated[
-        float | None, Field(description='this will come from the OT')
-    ] = None
+    requested_target_magnitude: float | None = Field(
+        None, description='this will come from the target'
+    )
+    requested_cumulative_snr: float | None = Field(
+        None, description='this will come from the OT'
+    )
     requested_minimum_exposures: int | None = None
-    total_exposures: Annotated[
-        int | None,
-        Field(
-            description='counting the total validated exposures for this OC (OT/TARGET)'
-        ),
-    ] = None
+    total_exposures: int | None = Field(
+        None,
+        description='counting the total validated exposures for this OC (OT/TARGET)',
+    )
     primary_observing_group_token: str | None = None
     primary_observing_component_token: str | None = None
     primary_observing_group_label: int | None = None
-    total_configured_exposures: Annotated[
-        int | None,
-        Field(description='counting the total configured exposures for this OC'),
-    ] = None
+    total_configured_exposures: int | None = Field(
+        None, description='counting the total configured exposures for this OC'
+    )
 
 
 class SnrBlockListResponse(CFHTBaseModel):

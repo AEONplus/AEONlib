@@ -13,9 +13,11 @@ class BlancoFacility(OCSFacility):
     BLANCO Facility
     The BLANCO API interface goes through the LCO OCS API, so this
     class is essentially a wrapper around the LCO Facility.
+
     Configuration:
-        - AEON_BLANCO_TOKEN: API token for authentication
-        - AEON_BLANCO_API_ROOT: Root URL of the API
+
+    - AEON_BLANCO_TOKEN: API token for authentication
+    - AEON_BLANCO_API_ROOT: Root URL of the API
     """
 
     @override

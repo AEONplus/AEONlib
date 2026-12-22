@@ -1,9 +1,8 @@
 # ruff: noqa: F401
 # This file is generated automatically and should not be edited by hand.
 
-from typing import Any, Annotated, ClassVar, Literal
+from typing import Any, ClassVar, Literal
 
-from annotated_types import Le, Ge
 from pydantic import BaseModel, ConfigDict, Field
 from pydantic.types import NonNegativeInt, PositiveInt
 
@@ -14,7 +13,10 @@ from aeonlib.ocs.config_models import Roi
 
 class BlancoDecamConfigExtraParams(BaseModel):
     model_config = ConfigDict(validate_assignment=True, extra='allow')
-    detector_centering: Literal["central_gap", "N4", "S4"] = "central_gap"
+    detector_centering: Literal['central_gap', 'N4', 'S4'] = Field(
+        default='central_gap',
+        description='Which detector to center target on',
+    )
 
 
 class BlancoDecamOpticalElements(BaseModel):
@@ -27,16 +29,14 @@ class BlancoDecamGuidingConfig(BaseModel):
     mode: Literal["ON"] = "ON"
     optional: bool
     """Whether the guiding is optional or not"""
-    exposure_time: Annotated[int, NonNegativeInt, Le(120)] | None = None
-    """Guiding exposure time"""
+    exposure_time: int | None = Field(default=None, le=120, description="Guiding exposure time")
     extra_params: dict[Any, Any] = {}
 
 
 class BlancoDecamAcquisitionConfig(BaseModel):
     model_config = ConfigDict(validate_assignment=True)
     mode: Literal["OFF"] = "OFF"
-    exposure_time: Annotated[int, NonNegativeInt, Le(60)] | None = None
-    """Acquisition exposure time"""
+    exposure_time: int | None = Field(default=None, le=60, description="Acquisition exposure time")
     extra_params: dict[Any, Any] = {}
 
 
@@ -71,7 +71,10 @@ class BlancoDecam(BaseModel):
 
 class BlancoDecamTooConfigExtraParams(BaseModel):
     model_config = ConfigDict(validate_assignment=True, extra='allow')
-    detector_centering: Literal["central_gap", "N4", "S4"] = "central_gap"
+    detector_centering: Literal['central_gap', 'N4', 'S4'] = Field(
+        default='central_gap',
+        description='Which detector to center target on',
+    )
 
 
 class BlancoDecamTooOpticalElements(BaseModel):
@@ -84,16 +87,14 @@ class BlancoDecamTooGuidingConfig(BaseModel):
     mode: Literal["ON"] = "ON"
     optional: bool
     """Whether the guiding is optional or not"""
-    exposure_time: Annotated[int, NonNegativeInt, Le(120)] | None = None
-    """Guiding exposure time"""
+    exposure_time: int | None = Field(default=None, le=120, description="Guiding exposure time")
     extra_params: dict[Any, Any] = {}
 
 
 class BlancoDecamTooAcquisitionConfig(BaseModel):
     model_config = ConfigDict(validate_assignment=True)
     mode: Literal["OFF"] = "OFF"
-    exposure_time: Annotated[int, NonNegativeInt, Le(60)] | None = None
-    """Acquisition exposure time"""
+    exposure_time: int | None = Field(default=None, le=60, description="Acquisition exposure time")
     extra_params: dict[Any, Any] = {}
 
 
@@ -128,16 +129,40 @@ class BlancoDecamToo(BaseModel):
 
 class BlancoNewfirmConfigExtraParams(BaseModel):
     model_config = ConfigDict(validate_assignment=True, extra='allow')
-    dither_value: Annotated[int, Ge(0), Le(1600), "The amount in arc seconds between dither points"] = 80
-    dither_sequence: Literal["2x2", "3x3", "4x4", "5-point"] = "2x2"
-    detector_centering: Literal["none", "det_1", "det_2", "det_3", "det_4"] = "det_1"
-    dither_sequence_random_offset: Annotated[bool, "Implements a random offset between dither patterns if repeating the dither pattern, i.e. when sequence repeats > 1"] = True
+    dither_value: int = Field(
+        default=80,
+        ge=0,
+        le=1600,
+        description='The amount in arc seconds between dither points',
+    )
+    dither_sequence: Literal['2x2', '3x3', '4x4', '5-point'] = Field(
+        default='2x2',
+        description='The pattern to execute your dither points with',
+    )
+    detector_centering: Literal['none', 'det_1', 'det_2', 'det_3', 'det_4'] = Field(
+        default='det_1',
+        description='Place my target in the center of this detector',
+    )
+    dither_sequence_random_offset: bool = Field(
+        default=True,
+        description='Implements a random offset between dither patterns if repeating the dither pattern, i.e. when sequence repeats > 1',
+    )
 
 
 class BlancoNewfirmInstrumentConfigExtraParams(BaseModel):
     model_config = ConfigDict(validate_assignment=True, extra='allow')
-    coadds: Annotated[int, Ge(1), Le(100), "This reduces data volume with short integration times necessary for broadband H and Ks observations. Coadding is digital summation of the images to avoid long integrations that could cause saturation of the detector."] = 1
-    sequence_repeats: Annotated[int, Ge(1), Le(500), "The number of times to repeat the dither sequence"] = 1
+    coadds: int = Field(
+        default=1,
+        ge=1,
+        le=100,
+        description='This reduces data volume with short integration times necessary for broadband H and Ks observations. Coadding is digital summation of the images to avoid long integrations that could cause saturation of the detector.',
+    )
+    sequence_repeats: int = Field(
+        default=1,
+        ge=1,
+        le=500,
+        description='The number of times to repeat the dither sequence',
+    )
 
 
 class BlancoNewfirmOpticalElements(BaseModel):
@@ -150,16 +175,14 @@ class BlancoNewfirmGuidingConfig(BaseModel):
     mode: Literal["ON"] = "ON"
     optional: bool
     """Whether the guiding is optional or not"""
-    exposure_time: Annotated[int, NonNegativeInt, Le(120)] | None = None
-    """Guiding exposure time"""
+    exposure_time: int | None = Field(default=None, le=120, description="Guiding exposure time")
     extra_params: dict[Any, Any] = {}
 
 
 class BlancoNewfirmAcquisitionConfig(BaseModel):
     model_config = ConfigDict(validate_assignment=True)
     mode: Literal["MANUAL"] = "MANUAL"
-    exposure_time: Annotated[int, NonNegativeInt, Le(60)] | None = None
-    """Acquisition exposure time"""
+    exposure_time: int | None = Field(default=None, le=60, description="Acquisition exposure time")
     extra_params: dict[Any, Any] = {}
 
 

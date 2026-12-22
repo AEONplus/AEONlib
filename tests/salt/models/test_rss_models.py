@@ -111,9 +111,9 @@ class TestRssPolarimetry:
             RssPolarimetry(wave_plate_pattern=[(angle, 45 * u.deg)])
             RssPolarimetry(wave_plate_pattern=[(45 * u.deg, angle)])
 
-    def test_linear_pattern(self):
-        # That the string "linear" is internally converted into the linear pattern.
-        polarimetry = RssPolarimetry(wave_plate_pattern="linear")
+    @pytest.mark.parametrize("pattern", ["linear", "LiNeAr"])
+    def test_linear_pattern(self, pattern):
+        polarimetry = RssPolarimetry(wave_plate_pattern=pattern)
         assert polarimetry.wave_plate_pattern == LINEAR_POLARIMETRY_PATTERN
 
     def test_linear_hi_pattern(self):

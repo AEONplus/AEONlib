@@ -29,7 +29,6 @@ def generate_models(openapi_document: dict[str, Any]) -> str:
         output_model_type=DataModelType.PydanticV2BaseModel,
         base_class="aeonlib.cfht.base_model.CFHTBaseModel",
         target_pydantic_version=TargetPydanticVersion.V2_11,
-        use_annotated=True,
         field_constraints=True,
         set_default_enum_member=True,
         snake_case_field=True,

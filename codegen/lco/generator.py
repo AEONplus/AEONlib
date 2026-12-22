@@ -12,51 +12,32 @@ VALID_FACILITIES = ["SOAR", "LCO", "SAAO", "BLANCO"]
 
 
 def get_extra_params_fields(
-    extra_params_validation_schema: dict[Any, Any],
-) -> dict[Any, Any]:
-    """Loops over the "extra_params" section of a validation_schema dict and creates a dictionary of
-    field to aeonlib field_class to place into the template
-    """
+    extra_params_validation_schema: dict[str, dict[str, Any]],
+) -> dict[str, tuple[str, dict[str, Any]]]:
+    """Map each OCS extra parameter to its annotation and Pydantic Field options."""
+    types = {"string": "str", "integer": "int", "float": "float", "boolean": "bool"}
     fields = {}
-    for field, properties in extra_params_validation_schema.items():
-        field_class = ""
-        # If a set of allowed values is present, use that to make a Literal unless this is a boolean variable
-        if "allowed" in properties and properties.get("type") != "boolean":
-            allowed_values = [
-                f'"{val}"' if properties["type"] == "string" else val
-                for val in properties["allowed"]
-            ]
-            field_class += f"Literal[{', '.join(allowed_values)}]"
+    for name, properties in extra_params_validation_schema.items():
+        if "allowed" in properties and properties["type"] != "boolean":
+            values = ", ".join(map(repr, properties["allowed"]))
+            annotation = f"Literal[{values}]"
         else:
-            # Otherwise form an Annotated field based on its datatype, with min/max validation if present
-            field_class += "Annotated["
-            match properties["type"]:
-                case "string":
-                    field_class += "str"
-                case "integer":
-                    field_class += "int"
-                case "float":
-                    field_class += "float"
-                case "boolean":
-                    field_class += "bool"
-            if "min" in properties:
-                field_class += f", Ge({properties['min']})"
-            if "max" in properties:
-                field_class += f", Le({properties['max']})"
-            # Add description to Annotated field. Annotated fields must have at least 2 properties.
-            field_class += f', "{properties.get("description", "")}"]'
-        if not properties.get("required", False) and "default" not in properties:
-            # The field is considered optional if it doesn't have a default or required is not set to True
-            field_class += " | None = None"
-        elif "default" in properties:
-            # If a default value is present, provide it
-            default = (
-                f'"{properties["default"]}"'
-                if properties["type"] == "string"
-                else properties["default"]
-            )
-            field_class += f" = {default}"
-        fields[field] = field_class
+            annotation = types[properties["type"]]
+
+        options: dict[str, Any] = {}
+        if "default" in properties:
+            options["default"] = properties["default"]
+        elif not properties.get("required"):
+            annotation += " | None"
+            options["default"] = None
+        if "min" in properties:
+            options["ge"] = properties["min"]
+        if "max" in properties:
+            options["le"] = properties["max"]
+        if properties.get("description"):
+            options["description"] = properties["description"]
+
+        fields[name] = (annotation, options)
     return fields
 
 
@@ -95,6 +76,7 @@ def generate_instrument_configs(ins_s: str, facility: str) -> str:
         trim_blocks=True,
         lstrip_blocks=True,
     )
+    j_env.filters["repr"] = repr
     template = j_env.get_template("instruments.jinja")
     ins_data = json.loads(ins_s)
     instruments: list[dict[str, Any]] = []

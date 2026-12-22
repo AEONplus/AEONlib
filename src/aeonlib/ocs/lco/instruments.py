@@ -1,9 +1,8 @@
 # ruff: noqa: F401
 # This file is generated automatically and should not be edited by hand.
 
-from typing import Any, Annotated, ClassVar, Literal
+from typing import Any, ClassVar, Literal
 
-from annotated_types import Le, Ge
 from pydantic import BaseModel, ConfigDict, Field
 from pydantic.types import NonNegativeInt, PositiveInt
 
@@ -14,13 +13,25 @@ from aeonlib.ocs.config_models import Roi
 
 class Lco0M4ScicamQhy600ConfigExtraParams(BaseModel):
     model_config = ConfigDict(validate_assignment=True, extra='allow')
-    sub_expose: Annotated[bool, "Whether or not to split your exposures into sub_exposures to guide during the observation, and stack them together at the end for the final data product."] = False
-    sub_exposure_time: Annotated[float, Ge(15.0), "Exposure time for the sub-exposures in seconds, if sub_expose mode is set"] | None = None
+    sub_expose: bool = Field(
+        default=False,
+        description='Whether or not to split your exposures into sub_exposures to guide during the observation, and stack them together at the end for the final data product.',
+    )
+    sub_exposure_time: float | None = Field(
+        default=None,
+        ge=15.0,
+        description='Exposure time for the sub-exposures in seconds, if sub_expose mode is set',
+    )
 
 
 class Lco0M4ScicamQhy600InstrumentConfigExtraParams(BaseModel):
     model_config = ConfigDict(validate_assignment=True, extra='allow')
-    defocus: Annotated[float, Ge(-0.5), Le(0.5), "Observations may be defocused to prevent the CCD from saturating on bright targets. This term describes the offset (in mm) of the secondary mirror from its default (focused) position. A typical defocus step size is around ±0.025 mm. The limits are ±0.5 mm."] | None = None
+    defocus: float | None = Field(
+        default=None,
+        ge=-0.5,
+        le=0.5,
+        description='Observations may be defocused to prevent the CCD from saturating on bright targets. This term describes the offset (in mm) of the secondary mirror from its default (focused) position. A typical defocus step size is around ±0.025 mm. The limits are ±0.5 mm.',
+    )
 
 
 class Lco0M4ScicamQhy600OpticalElements(BaseModel):
@@ -33,16 +44,14 @@ class Lco0M4ScicamQhy600GuidingConfig(BaseModel):
     mode: Literal["OFF", "ON"] = "ON"
     optional: bool
     """Whether the guiding is optional or not"""
-    exposure_time: Annotated[int, NonNegativeInt, Le(120)] | None = None
-    """Guiding exposure time"""
+    exposure_time: int | None = Field(default=None, le=120, description="Guiding exposure time")
     extra_params: dict[Any, Any] = {}
 
 
 class Lco0M4ScicamQhy600AcquisitionConfig(BaseModel):
     model_config = ConfigDict(validate_assignment=True)
     mode: Literal["OFF"] = "OFF"
-    exposure_time: Annotated[int, NonNegativeInt, Le(60)] | None = None
-    """Acquisition exposure time"""
+    exposure_time: int | None = Field(default=None, le=60, description="Acquisition exposure time")
     extra_params: dict[Any, Any] = {}
 
 
@@ -78,7 +87,12 @@ class Lco0M4ScicamQhy600(BaseModel):
 
 class Lco1M0ScicamSinistroInstrumentConfigExtraParams(BaseModel):
     model_config = ConfigDict(validate_assignment=True, extra='allow')
-    defocus: Annotated[float, Ge(-5.0), Le(5.0), "Observations may be defocused to prevent the CCD from saturating on bright targets. This term describes the offset (in mm) of the secondary mirror from its default (focused) position. The limits are ± 5mm."] | None = None
+    defocus: float | None = Field(
+        default=None,
+        ge=-5.0,
+        le=5.0,
+        description='Observations may be defocused to prevent the CCD from saturating on bright targets. This term describes the offset (in mm) of the secondary mirror from its default (focused) position. The limits are ± 5mm.',
+    )
 
 
 class Lco1M0ScicamSinistroOpticalElements(BaseModel):
@@ -91,16 +105,14 @@ class Lco1M0ScicamSinistroGuidingConfig(BaseModel):
     mode: Literal["OFF", "ON"] = "ON"
     optional: bool
     """Whether the guiding is optional or not"""
-    exposure_time: Annotated[int, NonNegativeInt, Le(120)] | None = None
-    """Guiding exposure time"""
+    exposure_time: int | None = Field(default=None, le=120, description="Guiding exposure time")
     extra_params: dict[Any, Any] = {}
 
 
 class Lco1M0ScicamSinistroAcquisitionConfig(BaseModel):
     model_config = ConfigDict(validate_assignment=True)
     mode: Literal["OFF"] = "OFF"
-    exposure_time: Annotated[int, NonNegativeInt, Le(60)] | None = None
-    """Acquisition exposure time"""
+    exposure_time: int | None = Field(default=None, le=60, description="Acquisition exposure time")
     extra_params: dict[Any, Any] = {}
 
 
@@ -135,7 +147,11 @@ class Lco1M0ScicamSinistro(BaseModel):
 
 class Lco2M0FloydsScicamInstrumentConfigExtraParams(BaseModel):
     model_config = ConfigDict(validate_assignment=True, extra='allow')
-    defocus: Annotated[float, Ge(-5.0), Le(5.0), ""] | None = None
+    defocus: float | None = Field(
+        default=None,
+        ge=-5.0,
+        le=5.0,
+    )
 
 
 class Lco2M0FloydsScicamOpticalElements(BaseModel):
@@ -148,16 +164,14 @@ class Lco2M0FloydsScicamGuidingConfig(BaseModel):
     mode: Literal["OFF", "ON"] = "ON"
     optional: bool
     """Whether the guiding is optional or not"""
-    exposure_time: Annotated[int, NonNegativeInt, Le(120)] | None = None
-    """Guiding exposure time"""
+    exposure_time: int | None = Field(default=None, le=120, description="Guiding exposure time")
     extra_params: dict[Any, Any] = {}
 
 
 class Lco2M0FloydsScicamAcquisitionConfig(BaseModel):
     model_config = ConfigDict(validate_assignment=True)
     mode: Literal["BRIGHTEST", "WCS"] = "WCS"
-    exposure_time: Annotated[int, NonNegativeInt, Le(60)] | None = None
-    """Acquisition exposure time"""
+    exposure_time: int | None = Field(default=None, le=60, description="Acquisition exposure time")
     extra_params: dict[Any, Any] = {}
 
 
@@ -193,7 +207,12 @@ class Lco2M0FloydsScicam(BaseModel):
 
 class Lco2M0ScicamMuscatInstrumentConfigExtraParams(BaseModel):
     model_config = ConfigDict(validate_assignment=True, extra='allow')
-    defocus: Annotated[float, Ge(-8.0), Le(8.0), "Observations may be defocused to prevent the CCD from saturating on bright targets. This term describes the offset (in mm) of the secondary mirror from its default (focused) position. The limits are ± 8mm."] | None = None
+    defocus: float | None = Field(
+        default=None,
+        ge=-8.0,
+        le=8.0,
+        description='Observations may be defocused to prevent the CCD from saturating on bright targets. This term describes the offset (in mm) of the secondary mirror from its default (focused) position. The limits are ± 8mm.',
+    )
 
 
 class Lco2M0ScicamMuscatOpticalElements(BaseModel):
@@ -209,16 +228,14 @@ class Lco2M0ScicamMuscatGuidingConfig(BaseModel):
     mode: Literal["ON", "OFF"] = "ON"
     optional: bool
     """Whether the guiding is optional or not"""
-    exposure_time: Annotated[int, NonNegativeInt, Le(120)] | None = None
-    """Guiding exposure time"""
+    exposure_time: int | None = Field(default=None, le=120, description="Guiding exposure time")
     extra_params: dict[Any, Any] = {}
 
 
 class Lco2M0ScicamMuscatAcquisitionConfig(BaseModel):
     model_config = ConfigDict(validate_assignment=True)
     mode: Literal["OFF"] = "OFF"
-    exposure_time: Annotated[int, NonNegativeInt, Le(60)] | None = None
-    """Acquisition exposure time"""
+    exposure_time: int | None = Field(default=None, le=60, description="Acquisition exposure time")
     extra_params: dict[Any, Any] = {}
 
 

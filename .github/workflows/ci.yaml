@@ -44,6 +44,23 @@ jobs:
       - name: Run ty
         run: uvx ty check
 
+  docs:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install uv and Python
+        uses: astral-sh/setup-uv@v9.0.0
+        with:
+          python-version: "3.14"
+
+      - name: Install just
+        uses: extractions/setup-just@v4
+
+      - name: Build documentation
+        run: just docs
+
   test:
     runs-on: ubuntu-latest
     strategy:

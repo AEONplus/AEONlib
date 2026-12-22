@@ -8,7 +8,6 @@ from astropy.units import Quantity
 from pydantic import (
     AfterValidator,
     BaseModel,
-    BeforeValidator,
     Field,
     FilePath,
     PlainSerializer,
@@ -317,15 +316,9 @@ class RssPolarimetry(BaseModel, validate_assignment=True):
 
     wave_plate_pattern: Annotated[
         _WavePlatePattern,
-        BeforeValidator(RssPolarimetry.validate_pattern_before),
+        LowerCaseValidator,
         AfterValidator(RssPolarimetry.validate_pattern_after),
     ]
-
-    @staticmethod
-    def validate_pattern_before(value: object) -> object:
-        if isinstance(value, str):
-            return value.lower()
-        return value
 
     @staticmethod
     def validate_pattern_after(value: _WavePlatePattern) -> _WavePlatePattern:

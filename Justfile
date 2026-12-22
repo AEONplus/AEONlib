@@ -39,3 +39,9 @@ type-check:
 
 bump-deps:
     uv sync -U --extra lt --extra eso --extra salt --extra gemini --group codegen --group dev
+
+docs:
+    uv run --all-extras --group docs sphinx-build -b html -d build/docs/doctrees docs build/docs/sphinx
+
+docs-serve: docs
+    python -m http.server 8000 --directory build/docs/sphinx

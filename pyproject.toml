@@ -18,6 +18,12 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [dependency-groups]
+docs = [
+    "sphinx>=9.2,<10",
+    "furo>=2024.8.6",
+    "myst-parser>=4",
+    "autodoc-pydantic>=2.2",
+]
 codegen = [
     "jinja2>=3.1.6",
     "textcase>=0.2.1",
@@ -45,6 +51,9 @@ salt = [
     "lxml>=6.0.1",
     "pyastrosalt>=0.2.2",
 ]
+
+[tool.uv.dependency-groups]
+docs = { requires-python = ">=3.13" }
 
 [tool.pytest.ini_options]
 addopts = ["--import-mode=importlib", "-m not online"]
