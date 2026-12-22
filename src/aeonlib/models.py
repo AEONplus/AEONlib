@@ -5,7 +5,7 @@ Models shared between facilities.
 from typing import Annotated, Any, ClassVar, Literal
 
 from annotated_types import Le
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field
 from pydantic.types import (
     NonNegativeFloat,
     StringConstraints,
@@ -69,7 +69,7 @@ class AsaMajorPlanetTarget(_NonSiderealTarget):
     scheme: Literal["ASA_MAJOR_PLANET"] = "ASA_MAJOR_PLANET"
     longofperih: Angle
     """Longitude of perihelion"""
-    meandist: Annotated[float, NonNegativeFloat]
+    meandist: float = Field(ge=0)
     """Semi-major axis (AU)"""
     meanlong: Angle
     """Mean longitude"""
@@ -81,7 +81,7 @@ class AsaMinorPlanetTarget(_NonSiderealTarget):
     scheme: Literal["ASA_MINOR_PLANET"] = "ASA_MINOR_PLANET"
     argofperih: Angle
     """Argument of perihelion"""
-    meandist: Annotated[float, NonNegativeFloat]
+    meandist: float = Field(ge=0)
     """Semi-major axis (AU)"""
     meananom: Angle
     """Mean anomaly"""
@@ -91,7 +91,7 @@ class AsaCometTarget(_NonSiderealTarget):
     scheme: Literal["ASA_COMET"] = "ASA_COMET"
     argofperih: Angle
     """Argument of perihelion"""
-    perihdist: Annotated[float, NonNegativeFloat]
+    perihdist: float = Field(ge=0)
     """Perihelion distance (AU)"""
     epochofperih: TimeMJD
     """Epoch of perihelion (MJD)"""
@@ -101,7 +101,7 @@ class JplMajorPlanetTarget(_NonSiderealTarget):
     scheme: Literal["JPL_MAJOR_PLANET"] = "JPL_MAJOR_PLANET"
     argofperih: Angle
     """Argument of perihelion"""
-    meandist: Annotated[float, NonNegativeFloat]
+    meandist: float = Field(ge=0)
     """Semi-major axis (AU)"""
     meananom: Angle
     """Mean anomaly"""
@@ -113,7 +113,7 @@ class JplMinorPlanetTarget(_NonSiderealTarget):
     scheme: Literal["JPL_MINOR_PLANET"] = "JPL_MINOR_PLANET"
     argofperih: Angle
     """Argument of perihelion"""
-    perihdist: Annotated[float, NonNegativeFloat]
+    perihdist: float = Field(ge=0)
     """Perihelion distance (AU)"""
     epochofperih: TimeMJD
     """Epoch of perihelion (MJD)"""
@@ -123,7 +123,7 @@ class MpcMinorPlanetTarget(_NonSiderealTarget):
     scheme: Literal["MPC_MINOR_PLANET"] = "MPC_MINOR_PLANET"
     argofperih: Angle
     """Argument of perihelion"""
-    meandist: Annotated[float, NonNegativeFloat]
+    meandist: float = Field(ge=0)
     """Semi-major axis (AU)"""
     meananom: Angle
     """Mean anomaly"""
@@ -133,7 +133,7 @@ class MpcCometTarget(_NonSiderealTarget):
     scheme: Literal["MPC_COMET"] = "MPC_COMET"
     argofperih: Angle
     """Argument of perihelion"""
-    perihdist: Annotated[float, NonNegativeFloat]
+    perihdist: float = Field(ge=0)
     """Perihelion distance (AU)"""
     epochofperih: TimeMJD
     """Epoch of perihelion (MJD)"""

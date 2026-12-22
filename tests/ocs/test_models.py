@@ -5,7 +5,12 @@ from astropy.time import Time
 from pydantic import ValidationError
 
 from aeonlib.conf import Settings
-from aeonlib.models import JplMinorPlanetTarget, SiderealTarget, Window
+from aeonlib.models import (
+    AsaMinorPlanetTarget,
+    JplMinorPlanetTarget,
+    SiderealTarget,
+    Window,
+)
 from aeonlib.ocs import (
     Constraints,
     Location,
@@ -169,16 +174,48 @@ class TestCommonValidationErrors:
         assert exc_info.value.errors()[0]["loc"] == ("ipp_value",)
         assert exc_info.value.errors()[0]["type"] == "greater_than_equal"
 
-    def test_value_out_of_range(self, request_group: RequestGroup):
-        """
-        Test that a ValidationError is raised when the acceptability_threshold field on a
-        Request is greater than 100.
-        """
+    @pytest.mark.parametrize(
+        "value, error", [(-1, "greater_than_equal"), (101, "less_than_equal")]
+    )
+    def test_acceptability_threshold_bounds(
+        self, request_group: RequestGroup, value, error
+    ):
         request = request_group.requests[0]
         with pytest.raises(ValidationError) as exc_info:
-            request.acceptability_threshold = 200
+            request.acceptability_threshold = value
         assert exc_info.value.errors()[0]["loc"] == ("acceptability_threshold",)
-        assert exc_info.value.errors()[0]["type"] == "less_than_equal"
+        assert exc_info.value.errors()[0]["type"] == error
+
+
+@pytest.mark.parametrize(
+    "field, invalid",
+    [("max_airmass", 0), ("max_lunar_distance", -1), ("max_lunar_phase", 0)],
+)
+def test_constraint_lower_bounds(field, invalid):
+    with pytest.raises(ValidationError):
+        Constraints.model_validate({field: invalid})
+
+
+@pytest.mark.parametrize(
+    "model, field, extra",
+    [
+        (AsaMinorPlanetTarget, "meandist", {"meananom": 0}),
+        (JplMinorPlanetTarget, "perihdist", {"epochofperih": 59000}),
+    ],
+)
+def test_orbital_distance_nonnegative(model, field, extra):
+    target = model(
+        name="mover",
+        epochofel=59000,
+        orbinc=0,
+        longascnode=0,
+        argofperih=0,
+        eccentricity=0,
+        **extra,
+        **{field: 0},
+    )
+    with pytest.raises(ValidationError):
+        setattr(target, field, -1)
 
 
 class TestSerialization:

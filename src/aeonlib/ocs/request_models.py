@@ -1,11 +1,10 @@
 from datetime import datetime
 from typing import Annotated, Any, ClassVar, Literal
 
-from annotated_types import Ge, Le
+from annotated_types import Ge
 from pydantic import BaseModel, ConfigDict, Field
 from pydantic.types import (
     NonNegativeFloat,
-    NonNegativeInt,
     PositiveInt,
     StringConstraints,
 )
@@ -51,7 +50,7 @@ class _RequestBase(BaseModel):
     """Common fields for requests."""
 
     model_config: ClassVar[ConfigDict] = ConfigDict(validate_assignment=True)
-    acceptability_threshold: Annotated[int, NonNegativeInt, Le(100)] = 90
+    acceptability_threshold: int = Field(default=90, ge=0, le=100)
     """
     The percentage of the observation that must be completed to mark the request as
     complete and avert rescheduling. The percentage should be set to the lowest value

@@ -1,3 +1,9 @@
+"""Pydantic field annotations for Astropy times and angles.
+
+Use these aliases in model annotations. To construct values directly, use
+``astropy.time.Time`` or ``astropy.coordinates.Angle``.
+"""
+
 import logging
 from datetime import datetime
 from typing import Annotated, Any, cast
@@ -8,6 +14,7 @@ from astropy.units import Quantity
 from pydantic import GetCoreSchemaHandler, GetJsonSchemaHandler
 from pydantic.json_schema import JsonSchemaValue
 from pydantic_core import core_schema
+from typing_extensions import TypeAliasType
 
 logger = logging.getLogger(__name__)
 
@@ -243,6 +250,14 @@ class _AstropyAngleType:
         }
 
 
-Time = Annotated[astropy.time.Time, _AstropyTimeType]
-TimeMJD = Annotated[astropy.time.Time, _AstropyTimeMJDType]
-Angle = Annotated[astropy.coordinates.Angle, _AstropyAngleType]
+#: An Astropy time that also accepts datetime values and ISO 8601 strings.
+#: Serializes as a datetime by default.
+Time = TypeAliasType("Time", Annotated[astropy.time.Time, _AstropyTimeType])
+
+#: An Astropy time that also accepts Julian dates, modified Julian dates, and
+#: datetime values. Serializes as a modified Julian date (MJD).
+TimeMJD = TypeAliasType("TimeMJD", Annotated[astropy.time.Time, _AstropyTimeMJDType])
+
+#: An Astropy angle that also accepts angular quantities, strings with units,
+#: and numbers in degrees. Serializes as decimal degrees.
+Angle = TypeAliasType("Angle", Annotated[astropy.coordinates.Angle, _AstropyAngleType])
